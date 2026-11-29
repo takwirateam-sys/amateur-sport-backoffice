@@ -2,12 +2,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Building2, MapPin, Plus, Search } from "lucide-react";
+import { Search } from "lucide-react";
+
 import { useStadiums } from "../hooks/useStadiums";
+import type { Stadium, StadiumInput } from "../types/stadium.types";
+
+import StadiumHeader from "./StadiumHeader";
+import StadiumStats from "./StadiumStats";
 import StadiumForm from "./StadiumForm";
 import StadiumList from "./StadiumList";
 import PitchManager from "./PitchManager";
-import type { Stadium, StadiumInput } from "../types/stadium.types";
 
 export default function StadiumManagement() {
   const { stadiums, loading, error, save, remove, refresh } = useStadiums();
@@ -21,11 +25,16 @@ export default function StadiumManagement() {
 
   const filteredStadiums = useMemo(() => {
     const term = search.trim().toLowerCase();
+
     if (!term) return stadiums;
 
     return stadiums.filter((stadium) =>
-      [stadium.name_fr, stadium.name_ar, stadium.city_fr, stadium.city_ar]
-        .some((value) => value?.toLowerCase().includes(term))
+      [
+        stadium.name_fr,
+        stadium.name_ar,
+        stadium.city_fr,
+        stadium.city_ar,
+      ].some((value) => value?.toLowerCase().includes(term))
     );
   }, [stadiums, search]);
 
@@ -49,84 +58,46 @@ export default function StadiumManagement() {
   async function handleSave(data: StadiumInput) {
     try {
       setSaving(true);
+      setActionError("");
+
       await save(data, editing?.id);
+
       setFormOpen(false);
       setEditing(null);
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Enregistrement impossible.");
+      setActionError(
+        err instanceof Error
+          ? err.message
+          : "Enregistrement impossible."
+      );
     } finally {
       setSaving(false);
     }
   }
 
   async function handleDelete(stadium: Stadium) {
-    if (!window.confirm(`Supprimer le stade "${stadium.name_fr}" ?`)) return;
+    if (!window.confirm(`Supprimer le stade "${stadium.name_fr}" ?`)) {
+      return;
+    }
 
     try {
       setActionError("");
       await remove(stadium.id);
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : "Suppression impossible.");
+      setActionError(
+        err instanceof Error ? err.message : "Suppression impossible."
+      );
     }
   }
 
   return (
     <div className="space-y-7">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <p className="mb-1 text-xs font-bold uppercase tracking-[0.15em] text-[#19A66A]">
-            Infrastructure sportive
-          </p>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#123D32]">
-            Gestion des stades
-          </h1>
-          <p className="mt-1 text-sm text-[#5C6E65]">
-            Gérez vos complexes sportifs et leurs terrains.
-          </p>
-        </div>
+      <StadiumHeader onCreate={openCreate} />
 
-        <button
-          onClick={openCreate}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#123D32] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#123D32]/10 transition hover:bg-[#1D5244]"
-        >
-          <Plus size={18} />
-          Ajouter un stade
-        </button>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-[#E2E8E0] bg-white p-5 shadow-sm shadow-[#123D32]/[0.03]">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-[#5C6E65]">
-                Nombre de stades
-              </p>
-              <p className="mt-2 text-3xl font-extrabold text-[#123D32]">
-                {stadiums.length}
-              </p>
-            </div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#19A66A]">
-              <Building2 size={23} />
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-[#E2E8E0] bg-white p-5 shadow-sm shadow-[#123D32]/[0.03]">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium text-[#5C6E65]">
-                Nombre de terrains
-              </p>
-              <p className="mt-2 text-3xl font-extrabold text-[#123D32]">
-                {totalPitches}
-              </p>
-            </div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F5E9] text-[#19A66A]">
-              <MapPin size={23} />
-            </div>
-          </div>
-        </div>
-      </div>
+      <StadiumStats
+        stadiumCount={stadiums.length}
+        pitchCount={totalPitches}
+      />
 
       <div className="overflow-hidden rounded-2xl border border-[#E2E8E0] bg-white shadow-sm shadow-[#123D32]/[0.03]">
         <div className="border-b border-[#ECEFEA] p-5">
@@ -137,7 +108,7 @@ export default function StadiumManagement() {
             />
             <input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(event) => setSearch(event.target.value)}
               placeholder="Rechercher un stade ou une ville..."
               className="w-full rounded-xl border border-[#E2E8E0] bg-[#F9FAF8] py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[#19A66A] focus:ring-2 focus:ring-[#19A66A]/10"
             />
@@ -155,7 +126,9 @@ export default function StadiumManagement() {
             Chargement des stades...
           </p>
         ) : error ? (
-          <p className="p-10 text-center text-sm text-red-600">{error}</p>
+          <p className="p-10 text-center text-sm text-red-600">
+            {error}
+          </p>
         ) : (
           <StadiumList
             stadiums={filteredStadiums}
@@ -172,6 +145,7 @@ export default function StadiumManagement() {
             <h2 className="text-xl font-extrabold text-[#123D32]">
               {editing ? "Modifier le stade" : "Ajouter un stade"}
             </h2>
+
             <p className="mb-6 mt-1 text-sm text-[#5C6E65]">
               Renseignez les informations en français et en arabe.
             </p>

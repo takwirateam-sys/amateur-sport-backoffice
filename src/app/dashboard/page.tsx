@@ -1,3 +1,4 @@
+
 import {
   Users,
   ShieldCheck,
@@ -9,6 +10,9 @@ import {
   Clock3,
 } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("fr-FR", {
@@ -34,7 +38,19 @@ const statusStyles: Record<string, string> = {
   completed: "bg-slate-100 text-slate-600",
 };
 
-export default async function DashboardPage() {
+export default function DashboardPage() {
+  return (
+    <Suspense
+      fallback={<PageSkeleton cards={6} />}
+    >
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+async function DashboardContent() {
+  await connection();
+
   const supabase = createAdminClient();
 
   const sixMonthsAgo = new Date();
