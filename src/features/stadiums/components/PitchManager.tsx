@@ -162,7 +162,7 @@ export default function PitchManager({
             onClick={onClose}
             className="rounded-xl border border-[#E2E8E0] bg-white px-5 py-2.5 text-sm font-semibold text-[#123D32] hover:bg-[#E8F5E9]"
           >
-            Terminer
+            Terminer^
           </button>
         </div>
       </div>
