@@ -37,14 +37,10 @@ const navigation = [
   },
   {
     label: "Joueurs",
-    href: "/players",
+    href: "/dashboard/players",
     icon: UserRound,
   },
-  {
-    label: "Statistiques",
-    href: "/statistics",
-    icon: ChartNoAxesCombined,
-  },
+
 ];
 
 export function Sidebar() {

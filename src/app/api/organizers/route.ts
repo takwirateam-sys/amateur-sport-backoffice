@@ -1,24 +1,7 @@
+
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-
-async function authorizeAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
-
-  if (error || !user) return null;
-
-  const { data: admin } = await supabase
-    .from("admins")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  return admin ? user : null;
-}
+import { authorizeAdmin } from "@/lib/auth/authorize-admin";
 
 function jsonError(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status });
@@ -73,7 +56,7 @@ export async function POST(request: Request) {
     }
 
     if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      return jsonError("Le téléphone doit être au format international, ex. +216XXXXXXXX.");
+      return jsonError("Le téléphone doit être au format international.");
     }
 
     const supabase = createAdminClient();
@@ -137,7 +120,7 @@ export async function PATCH(request: Request) {
     }
 
     if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      return jsonError("Numéro invalide. Exemple : +216XXXXXXXX");
+      return jsonError("Numéro invalide.");
     }
 
     const supabase = createAdminClient();
@@ -160,7 +143,7 @@ export async function PATCH(request: Request) {
     }
 
     const updates: {
-      user_metadata: { full_name: string };
+      user_metadata: Record<string, unknown>;
       phone?: string;
     } = {
       user_metadata: {
@@ -193,6 +176,7 @@ export async function PATCH(request: Request) {
     return jsonError("Impossible de modifier cet organisateur.", 500);
   }
 }
+
 export async function DELETE(request: Request) {
   try {
     if (!(await authorizeAdmin())) {
@@ -217,6 +201,7 @@ export async function DELETE(request: Request) {
     if (!existing) return jsonError("Organisateur introuvable.", 404);
 
     const { error } = await supabase.auth.admin.deleteUser(id);
+
     if (error) throw error;
 
     return NextResponse.json({ success: true });
