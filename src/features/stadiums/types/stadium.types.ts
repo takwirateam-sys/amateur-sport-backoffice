@@ -1,0 +1,22 @@
+
+export type Stadium = {
+  id: string;
+  name_fr: string;
+  name_ar: string | null;
+  address_fr: string | null;
+  address_ar: string | null;
+  city_fr: string | null;
+  city_ar: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  pitches_count: number;
+};
+
+export type StadiumInput = {
+  name_fr: string;
+  name_ar: string;
+  address_fr: string;
+  address_ar: string;
+  city_fr: string;
+  city_ar: string;
+};
