@@ -2,8 +2,15 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-
+import { authorizeAdmin } from "@/lib/auth/authorize-admin";
 export async function getDashboardData() {
+
+   const user = await authorizeAdmin();
+
+  if (!user) {
+    throw new Error("Accès administrateur non autorisé.");
+  }
+
   const supabase = createAdminClient();
 
   const sixMonthsAgo = new Date();

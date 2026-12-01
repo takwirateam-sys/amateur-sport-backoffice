@@ -43,6 +43,7 @@ export async function GET() {
   }
 }
 
+
 export async function PATCH(request: Request) {
   try {
     if (!(await authorizeAdmin())) {
@@ -69,18 +70,56 @@ export async function PATCH(request: Request) {
     const updates: Record<string, unknown> = {};
 
     if (body.full_name !== undefined) {
-      const fullName = String(body.full_name).trim();
+      if (typeof body.full_name !== "string") {
+        return jsonError("Nom invalide.");
+      }
+
+      const fullName = body.full_name.trim();
+
       if (fullName.length < 2) {
         return jsonError("Le nom doit contenir au moins 2 caractères.");
       }
+
       updates.full_name = fullName;
     }
 
+    const allowedPositions = [
+      "goalkeeper",
+      "defender",
+      "midfielder",
+      "forward",
+    ];
+
     if (body.position !== undefined) {
+      if (
+        body.position !== null &&
+        body.position !== "" &&
+        (typeof body.position !== "string" ||
+          !allowedPositions.includes(body.position))
+      ) {
+        return jsonError("Poste invalide.");
+      }
+
       updates.position = body.position || null;
     }
 
+    const allowedSkillLevels = [
+      "beginner",
+      "intermediate",
+      "advanced",
+      "expert",
+    ];
+
     if (body.skill_level !== undefined) {
+      if (
+        body.skill_level !== null &&
+        body.skill_level !== "" &&
+        (typeof body.skill_level !== "string" ||
+          !allowedSkillLevels.includes(body.skill_level))
+      ) {
+        return jsonError("Niveau invalide.");
+      }
+
       updates.skill_level = body.skill_level || null;
     }
 

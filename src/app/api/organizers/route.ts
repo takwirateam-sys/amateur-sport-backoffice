@@ -200,6 +200,32 @@ export async function DELETE(request: Request) {
     if (existingError) throw existingError;
     if (!existing) return jsonError("Organisateur introuvable.", 404);
 
+    const [organizedMatches, createdMatches] = await Promise.all([
+      supabase
+        .from("matches")
+        .select("id", { count: "exact", head: true })
+        .eq("organizer_id", id),
+
+      supabase
+        .from("matches")
+        .select("id", { count: "exact", head: true })
+        .eq("created_by", id),
+    ]);
+
+    if (organizedMatches.error) throw organizedMatches.error;
+    if (createdMatches.error) throw createdMatches.error;
+
+    const hasHistory =
+      (organizedMatches.count ?? 0) > 0 ||
+      (createdMatches.count ?? 0) > 0;
+
+    if (hasHistory) {
+      return jsonError(
+        "Cet organisateur possède un historique de matchs. Sa suppression est impossible afin de conserver les données.",
+        409
+      );
+    }
+
     const { error } = await supabase.auth.admin.deleteUser(id);
 
     if (error) throw error;

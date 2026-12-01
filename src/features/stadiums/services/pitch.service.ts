@@ -43,10 +43,22 @@ export async function updatePitch(
   if (error) throw error;
 }
 
+
 export async function deletePitch(id: string): Promise<void> {
   const supabase = createClient();
 
-  const { error } = await supabase.from("pitches").delete().eq("id", id);
+  const { error } = await supabase
+    .from("pitches")
+    .delete()
+    .eq("id", id);
 
-  if (error) throw error;
+  if (error) {
+    if (error.code === "23503") {
+      throw new Error(
+        "Impossible de supprimer ce terrain : il est associé à un ou plusieurs matchs."
+      );
+    }
+
+    throw error;
+  }
 }

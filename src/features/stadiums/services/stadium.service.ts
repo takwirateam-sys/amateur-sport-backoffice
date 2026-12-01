@@ -66,5 +66,13 @@ export async function deleteStadium(id: string): Promise<void> {
 
   const { error } = await supabase.from("venues").delete().eq("id", id);
 
-  if (error) throw error;
+  if (error) {
+  if (error.code === "23503") {
+    throw new Error(
+      "Impossible de supprimer ce stade : il contient encore des terrains."
+    );
+  }
+
+  throw error;
+}
 }
