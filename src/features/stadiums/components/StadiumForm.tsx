@@ -2,114 +2,243 @@
 "use client";
 
 import { useState } from "react";
-import { stadiumSchema } from "../schemas/stadium.schema";
+import { ChevronDown } from "lucide-react";
+
 import type { Stadium, StadiumInput } from "../types/stadium.types";
+import { stadiumSchema } from "../schemas/stadium.schema";
+import {
+  TUNISIA_GOVERNORATES,
+  getDelegationsByGovernorate,
+} from "../data/tunisia-regions";
 
-const emptyForm: StadiumInput = {
-  name_fr: "",
-  name_ar: "",
-  address_fr: "",
-  address_ar: "",
-  city_fr: "",
-  city_ar: "",
-};
-
-type Props = {
-  stadium?: Stadium | null;
+type StadiumFormProps = {
+  stadium: Stadium | null;
   saving: boolean;
-  onCancel: () => void;
   onSubmit: (data: StadiumInput) => Promise<void>;
+  onCancel: () => void;
 };
 
-export default function StadiumForm({
+export function StadiumForm({
   stadium,
   saving,
-  onCancel,
   onSubmit,
-}: Props) {
-  const [form, setForm] = useState<StadiumInput>(() =>
-    stadium
-      ? {
-          name_fr: stadium.name_fr,
-          name_ar: stadium.name_ar ?? "",
-          address_fr: stadium.address_fr ?? "",
-          address_ar: stadium.address_ar ?? "",
-          city_fr: stadium.city_fr ?? "",
-          city_ar: stadium.city_ar ?? "",
-        }
-      : { ...emptyForm }
-  );
+  onCancel,
+}: StadiumFormProps) {
+  const [form, setForm] = useState<StadiumInput>(() => ({
+    name_fr: stadium?.name_fr ?? "",
+    name_ar: stadium?.name_ar ?? "",
+    address_fr: stadium?.address_fr ?? "",
+    address_ar: stadium?.address_ar ?? "",
+    governorate_code: stadium?.governorate_code ?? "",
+    delegation_code: stadium?.delegation_code ?? "",
+  }));
 
   const [error, setError] = useState("");
 
-  function updateField(field: keyof StadiumInput, value: string) {
-    setForm((current) => ({ ...current, [field]: value }));
+  const delegations = getDelegationsByGovernorate(
+    form.governorate_code
+  );
+
+  function handleChange(field: keyof StadiumInput, value: string) {
+    setForm((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
+    setError("");
 
     const result = stadiumSchema.safeParse(form);
 
     if (!result.success) {
-      setError(result.error.issues[0]?.message ?? "Vérifiez les champs.");
+      setError(
+        result.error.issues[0]?.message ?? "Formulaire invalide"
+      );
       return;
     }
-
-    setError("");
 
     try {
       await onSubmit(result.data);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Erreur d'enregistrement."
+        err instanceof Error
+          ? err.message
+          : "Une erreur est survenue."
       );
     }
   }
 
-  const fields: {
-    key: keyof StadiumInput;
-    label: string;
-    arabic?: boolean;
-  }[] = [
-    { key: "name_fr", label: "Nom du stade (FR)" },
-    { key: "name_ar", label: "اسم الملعب (AR)", arabic: true },
-    { key: "address_fr", label: "Adresse (FR)" },
-    { key: "address_ar", label: "العنوان (AR)", arabic: true },
-    { key: "city_fr", label: "Ville (FR)" },
-    { key: "city_ar", label: "المدينة (AR)", arabic: true },
-  ];
+  const inputClass =
+    "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+
+  const labelClass =
+    "mb-1.5 block text-sm font-medium text-gray-700";
+
+  const selectClass = `${inputClass} appearance-none pr-10`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid gap-4 sm:grid-cols-2">
-        {fields.map((field) => (
-          <div key={field.key}>
-            <label className="mb-1.5 block text-sm font-medium text-gray-700">
-              {field.label}
-            </label>
-            <input
-              required
-              dir={field.arabic ? "rtl" : "ltr"}
-              value={form[field.key]}
-              onChange={(e) => updateField(field.key, e.target.value)}
-              className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
-            />
-          </div>
-        ))}
+      {/* Nom du stade */}
+      <div>
+        <label className={labelClass} htmlFor="name_fr">
+          Nom du stade (français) *
+        </label>
+
+        <input
+          id="name_fr"
+          type="text"
+          value={form.name_fr}
+          onChange={(e) => handleChange("name_fr", e.target.value)}
+          className={inputClass}
+          placeholder="Ex : Stade municipal"
+          required
+        />
       </div>
 
+      <div>
+        <label className={labelClass} htmlFor="name_ar">
+          Nom du stade (arabe) *
+        </label>
+
+        <input
+          id="name_ar"
+          type="text"
+          dir="rtl"
+          value={form.name_ar}
+          onChange={(e) => handleChange("name_ar", e.target.value)}
+          className={inputClass}
+          placeholder="اسم الملعب"
+          required
+        />
+      </div>
+
+      {/* Gouvernorat */}
+      <div>
+        <label className={labelClass} htmlFor="governorate_code">
+          Gouvernorat / الولاية *
+        </label>
+
+        <div className="relative">
+          <select
+            id="governorate_code"
+            value={form.governorate_code}
+            onChange={(e) => {
+              setForm((previous) => ({
+                ...previous,
+                governorate_code: e.target.value,
+                delegation_code: "",
+              }));
+            }}
+            className={selectClass}
+            required
+          >
+            <option value="">Sélectionner un gouvernorat</option>
+
+            {TUNISIA_GOVERNORATES.map((governorate) => (
+              <option
+                key={governorate.code}
+                value={governorate.code}
+              >
+                {governorate.name_fr} / {governorate.name_ar}
+              </option>
+            ))}
+          </select>
+
+          <ChevronDown
+            size={18}
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+          />
+        </div>
+      </div>
+
+      {/* Délégation */}
+      <div>
+        <label className={labelClass} htmlFor="delegation_code">
+          Ville / Délégation / المعتمدية *
+        </label>
+
+        <div className="relative">
+          <select
+            id="delegation_code"
+            value={form.delegation_code}
+            onChange={(e) =>
+              handleChange("delegation_code", e.target.value)
+            }
+            className={selectClass}
+            disabled={!form.governorate_code}
+            required
+          >
+            <option value="">Sélectionner une délégation</option>
+
+            {delegations.map((delegation) => (
+              <option
+                key={delegation.code}
+                value={delegation.code}
+              >
+                {delegation.name_fr} / {delegation.name_ar}
+              </option>
+            ))}
+          </select>
+
+          <ChevronDown
+            size={18}
+            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+          />
+        </div>
+      </div>
+
+      {/* Adresse */}
+      <div>
+        <label className={labelClass} htmlFor="address_fr">
+          Adresse (français) *
+        </label>
+
+        <input
+          id="address_fr"
+          type="text"
+          value={form.address_fr}
+          onChange={(e) => handleChange("address_fr", e.target.value)}
+          className={inputClass}
+          placeholder="Adresse du stade"
+          required
+        />
+      </div>
+
+      <div>
+        <label className={labelClass} htmlFor="address_ar">
+          Adresse (arabe) *
+        </label>
+
+        <input
+          id="address_ar"
+          type="text"
+          dir="rtl"
+          value={form.address_ar}
+          onChange={(e) => handleChange("address_ar", e.target.value)}
+          className={inputClass}
+          placeholder="عنوان الملعب"
+          required
+        />
+      </div>
+
+      {/* Erreur */}
       {error && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
           {error}
         </p>
       )}
 
-      <div className="flex justify-end gap-3 border-t pt-4">
+      {/* Actions */}
+      <div className="flex justify-end gap-3 pt-2">
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border px-4 py-2.5 text-sm hover:bg-gray-50"
+          disabled={saving}
+          className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
         >
           Annuler
         </button>
@@ -117,9 +246,13 @@ export default function StadiumForm({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-green-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-800 disabled:opacity-50"
+          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
         >
-          {saving ? "Enregistrement..." : "Enregistrer"}
+          {saving
+            ? "Enregistrement..."
+            : stadium
+              ? "Modifier"
+              : "Créer le stade"}
         </button>
       </div>
     </form>

@@ -29,7 +29,7 @@ export async function getStadiums(): Promise<Stadium[]> {
 export async function createStadium(input: StadiumInput): Promise<void> {
   const supabase = createClient();
 
-  const { error } = await supabase.from("venues").insert(input);
+  const { error } = await supabase.from("venues").update({ ...input, updated_at: new Date().toISOString() })
 
   if (error) throw error;
 }
