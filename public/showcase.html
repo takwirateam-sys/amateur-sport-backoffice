@@ -99,6 +99,10 @@
     transform: scaleX(-1);
   }
 
+  main section[id] {
+    scroll-margin-top: 5rem;
+  }
+
   /* Reduced Motion Accessibility */
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
@@ -117,7 +121,7 @@
     }
   }
 </style>
-</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed transition-colors"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-variant/40"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-3"><img alt="Logo officiel TAKWIRA" class="h-8 w-auto object-contain transition-transform hover:scale-105" src="./takwira-logo.png"><span class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">TAKWIRA</span></div><nav class="hidden md:flex items-center gap-8" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2"><a aria-current="page" class="transition-all bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2 shadow-sm" data-i18n="nav.home" data-path="landing-page" href="#">Accueil</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.features" data-path="fonctionnalites" href="#fonctionnalites">Fonctionnalités</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.app" data-path="lapp-mobile" href="#lapp-mobile">L'App Mobile</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.how" data-path="comment-ca-marche" href="#comment-ca-marche">Comment ça marche</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.download" data-path="telecharger" href="#telecharger">Télécharger</a></nav><div class="flex items-center gap-3 sm:gap-4"><div aria-label="Sélecteur de langue" class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-variant/40 shadow-inner" role="group"><button class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-primary-container text-white shadow-sm" data-lang-btn="fr" type="button">FR</button><button class="px-3 py-1 rounded-full text-xs font-bold transition-all text-on-surface-variant hover:text-primary" data-lang-btn="ar" type="button">تونسية</button></div><a class="hidden sm:inline-flex items-center justify-center h-12 px-6 rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg shadow-sm hover:bg-primary-container hover:text-on-primary hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all" data-i18n="nav.cta" data-path="telecharger" href="#telecharger">Télécharger l'App</a></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+</head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed transition-colors"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-variant/40"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-3"><img alt="Logo officiel TAKWIRA" class="h-8 w-auto object-contain transition-transform hover:scale-105" src="./takwira-logo.png"><span class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">TAKWIRA</span></div><nav class="hidden md:flex items-center gap-8" data-active-classes="bg-primary-container text-white font-label-lg text-label-lg rounded-full px-4 py-2"><a aria-current="page" class="transition-all bg-primary-container text-white font-label-lg text-label-lg rounded-full px-4 py-2 shadow-sm" data-i18n="nav.home" data-path="landing-page" href="#">Accueil</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.how" data-path="comment-ca-marche" href="#comment-ca-marche">Comment ça marche</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.features" data-path="fonctionnalites" href="#fonctionnalites">Fonctionnalités</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.app" data-path="lapp-mobile" href="#lapp-mobile">L'App Mobile</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.download" data-path="telecharger" href="#telecharger">Télécharger</a></nav><div class="flex items-center gap-3 sm:gap-4"><div aria-label="Sélecteur de langue" class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-variant/40 shadow-inner" role="group"><button class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-primary-container text-white shadow-sm" data-lang-btn="fr" type="button">FR</button><button class="px-3 py-1 rounded-full text-xs font-bold transition-all text-on-surface-variant hover:text-primary" data-lang-btn="ar" type="button">تونسية</button></div><a class="hidden sm:inline-flex items-center justify-center h-12 px-6 rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg shadow-sm hover:bg-primary-container hover:text-on-primary hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all" data-i18n="nav.cta" data-path="telecharger" href="#telecharger">Télécharger l'App</a></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
 <!-- HERO SECTION WITH LIVE AMBIENT PARTICLES & 3D INTERACTIVE SMARTPHONE -->
 <section class="relative overflow-hidden w-full pt-10 pb-20 lg:pt-16 lg:pb-32">
 <!-- Animated Ambient Mesh Gradient Blobs -->
@@ -813,6 +817,92 @@
 <!-- JAVASCRIPT: INTERSECTION OBSERVER, GOAL SIMULATOR, DYNAMIC COUNT-UP & COMPLETE I18N FR / ARABE TUNISIEN -->
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    const navigation = document.querySelector('header nav');
+    const navigationLinks = navigation.querySelectorAll('a[href^="#"]');
+    const activeClasses = ['bg-primary-container', 'text-white', 'rounded-full', 'px-4', 'py-2', 'shadow-sm'];
+    const inactiveClasses = ['text-on-surface-variant', 'hover:text-on-surface'];
+    const sections = Array.from(document.querySelectorAll('main section[id]')).filter(section =>
+      Array.from(navigationLinks).some(link => link.getAttribute('href') === `#${section.id}`)
+    );
+
+    function updateActiveNavigation(currentHash) {
+      navigationLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === currentHash;
+        link.classList.toggle('transition-all', isActive);
+        link.classList.toggle('transition-colors', !isActive);
+        activeClasses.forEach(className => link.classList.toggle(className, isActive));
+        inactiveClasses.forEach(className => link.classList.toggle(className, !isActive));
+        if (isActive) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateNavigationFromScroll() {
+      const threshold = document.querySelector('header').offsetHeight + 8;
+      let currentHash = '#';
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top <= threshold) {
+          currentHash = `#${section.id}`;
+        }
+      });
+      updateActiveNavigation(currentHash);
+    }
+
+    let scrollUpdateScheduled = false;
+    let navigationInProgress = false;
+    let navigationTimer;
+
+    function scheduleNavigationUpdate() {
+      if (scrollUpdateScheduled) return;
+      scrollUpdateScheduled = true;
+      requestAnimationFrame(() => {
+        if (!navigationInProgress) updateNavigationFromScroll();
+        scrollUpdateScheduled = false;
+      });
+    }
+
+    function finishNavigation() {
+      clearTimeout(navigationTimer);
+      navigationInProgress = false;
+      scheduleNavigationUpdate();
+    }
+
+    function waitForScrollToFinish() {
+      clearTimeout(navigationTimer);
+      navigationTimer = setTimeout(finishNavigation, 200);
+    }
+
+    function selectNavigationTarget(hash) {
+      if (!Array.from(navigationLinks).some(link => link.getAttribute('href') === hash)) return;
+      navigationInProgress = true;
+      updateActiveNavigation(hash);
+      waitForScrollToFinish();
+    }
+
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (link) selectNavigationTarget(link.getAttribute('href'));
+    });
+    window.addEventListener('scroll', () => {
+      if (navigationInProgress) {
+        waitForScrollToFinish();
+      } else {
+        scheduleNavigationUpdate();
+      }
+    }, { passive: true });
+    window.addEventListener('resize', scheduleNavigationUpdate);
+    window.addEventListener('hashchange', () => selectNavigationTarget(window.location.hash || '#'));
+    window.addEventListener('wheel', finishNavigation, { passive: true });
+    window.addEventListener('touchstart', finishNavigation, { passive: true });
+    window.addEventListener('keydown', event => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) finishNavigation();
+    });
+    scheduleNavigationUpdate();
+
     // 1. IntersectionObserver for Scroll Reveals
     const revealElements = document.querySelectorAll('.reveal-on-scroll');
     const revealObserver = new IntersectionObserver((entries, observer) => {
