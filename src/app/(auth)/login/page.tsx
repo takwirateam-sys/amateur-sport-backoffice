@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -86,6 +87,13 @@ export default function LoginPage() {
         className="w-full max-w-sm space-y-5 rounded-xl border bg-white p-8 shadow-sm"
       >
         <div className="text-center">
+          <Image
+            src="/takwira-logo.png"
+            alt=""
+            width={72}
+            height={72}
+            className="mx-auto mb-3 rounded-2xl"
+          />
           <h1 className="text-3xl font-bold tracking-tight">TAKWIRA</h1>
           <p className="mt-2 text-sm text-gray-500">
             Administration · Connexion

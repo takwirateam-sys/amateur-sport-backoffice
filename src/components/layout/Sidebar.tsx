@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -11,7 +12,6 @@ import {
   Settings,
   ShieldCheck,
   MapPin,
-  Trophy,
 } from "lucide-react";
 
 const navigation = [
@@ -51,9 +51,13 @@ export function Sidebar() {
 
       {/* Logo */}
       <div className="flex h-[84px] shrink-0 items-center gap-3 border-b border-[#ECEFEA] px-6">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#123D32] text-[#2BE898] shadow-md shadow-[#123D32]/15">
-          <Trophy size={23} strokeWidth={2.2} />
-        </div>
+        <Image
+          src="/takwira-logo.png"
+          alt=""
+          width={44}
+          height={44}
+          className="h-11 w-11 rounded-2xl object-contain"
+        />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
