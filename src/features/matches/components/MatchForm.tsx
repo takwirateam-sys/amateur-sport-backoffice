@@ -120,6 +120,21 @@ export default function MatchForm({
                   className={inputClass}
                 />
               </Field>
+              
+            <Field label="Nombre maximum de joueurs en liste d'attente">
+              <input
+                name="waitlist_capacity"
+                type="number"
+                min="0"
+                max="100"
+                required
+                defaultValue={match?.waitlist_capacity ?? 0}
+                className={inputClass}
+              />
+              <p className="text-xs text-[#829087]">
+                {`0 = liste d'attente désactivée.`}
+              </p>
+            </Field>
             </div>
           </div>
 

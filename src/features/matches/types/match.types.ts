@@ -1,3 +1,4 @@
+
 export type MatchStatus = "draft" | "published" | "cancelled" | "completed";
 export type MatchFormat = "5v5" | "7v7";
 export type PaymentMethod = "on_site" | "online";
@@ -13,6 +14,7 @@ export type Match = {
   ends_at: string;
   format: MatchFormat;
   capacity: number;
+  waitlist_capacity: number;
   price_millimes: number;
   payment_method: PaymentMethod;
   status: MatchStatus;
@@ -30,6 +32,7 @@ export type MatchInput = {
   ends_at: string;
   format: MatchFormat;
   capacity: number;
+  waitlist_capacity: number;
   price_millimes: number;
   payment_method: PaymentMethod;
   status: MatchStatus;

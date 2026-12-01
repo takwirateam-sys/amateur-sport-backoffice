@@ -98,6 +98,7 @@ export default function MatchManagement() {
         ends_at: new Date(endsAt).toISOString(),
         format: String(formData.get("format")) as "5v5" | "7v7",
         capacity: Number(formData.get("capacity")),
+        waitlist_capacity: Number(formData.get("waitlist_capacity")),
         price_millimes: Math.round(
           Number(formData.get("price")) * 1000
         ),
@@ -122,6 +123,15 @@ export default function MatchManagement() {
           "La capacité doit être supérieure à zéro."
         );
       }
+      if (
+          !Number.isInteger(input.waitlist_capacity) ||
+          input.waitlist_capacity < 0 ||
+          input.waitlist_capacity > 100
+        ) {
+            throw new Error(
+              "La capacité de la liste d'attente doit être comprise entre 0 et 100."
+            );
+          }
 
       if (
         !Number.isFinite(input.price_millimes) ||

@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="fr"><head></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary-container": "#007146", "surface-container-low": "#f3f4f2", "outline-variant": "#c0c8c4", "secondary-fixed": "#7ffab6", "inverse-on-surface": "#f0f1ef", "on-secondary-fixed": "#002111", "surface-variant": "#e2e3e1", "on-secondary": "#ffffff", "tertiary-fixed": "#ffdad4", "on-secondary-fixed-variant": "#005231", "tertiary": "#381610", "primary-fixed-dim": "#a4d0c0", "surface-container-high": "#e7e8e6", "secondary": "#006d42", "surface-container-highest": "#e2e3e1", "on-primary-fixed-variant": "#254e42", "on-tertiary-fixed-variant": "#663b34", "secondary-fixed-dim": "#61dd9b", "outline": "#717975", "primary-fixed": "#bfecdc", "on-surface-variant": "#414845", "on-tertiary": "#ffffff", "on-primary-container": "#7da899", "tertiary-fixed-dim": "#f4b8ad", "inverse-primary": "#a4d0c0", "tertiary-container": "#522b24", "surface": "#f9faf8", "secondary-container": "#7cf7b3", "on-error": "#ffffff", "on-background": "#191c1b", "surface-dim": "#d9dad8", "inverse-surface": "#2e3130", "surface-tint": "#3d665a", "on-tertiary-fixed": "#32120c", "surface-bright": "#f9faf8", "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "on-primary-fixed": "#002019", "primary-container": "#123d32", "on-surface": "#191c1b", "error-container": "#ffdad6", "surface-container": "#edeeec", "error": "#ba1a1a", "background": "#f9faf8", "on-tertiary-container": "#c99187", "primary": "#00261e", "on-primary": "#ffffff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "space-lg": "1.5rem", "margin": "1rem", "gutter": "0.75rem", "space-xs": "0.25rem", "space-md": "1rem", "space-sm": "0.5rem" }, fontFamily: { "display-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-md": ["Inter"], "label-lg": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, fontSize: { "display-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.03em", fontWeight: "500" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "-0.005em", fontWeight: "600" }] } } } };</script>
+<style>
+  /* Fluid mesh animation & glow */
+  @keyframes meshPulse {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+    33% { transform: translate(30px, -20px) scale(1.1); opacity: 0.65; }
+    66% { transform: translate(-25px, 20px) scale(0.95); opacity: 0.5; }
+  }
+  @keyframes meshPulseSecondary {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+    50% { transform: translate(-40px, -30px) scale(1.15); opacity: 0.6; }
+  }
+  .animate-mesh-1 { animation: meshPulse 12s ease-in-out infinite; }
+  .animate-mesh-2 { animation: meshPulseSecondary 15s ease-in-out infinite; }
+
+  /* Desynchronized floating badges */
+  @keyframes floatBadge1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes floatBadge2 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(10px) rotate(-1.5deg); }
+  }
+  @keyframes floatBadge3 {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+  }
+  .float-badge-1 { animation: floatBadge1 4.8s ease-in-out infinite; }
+  .float-badge-2 { animation: floatBadge2 5.5s ease-in-out infinite 0.7s; }
+  .float-badge-3 { animation: floatBadge3 6.2s ease-in-out infinite 1.4s; }
+
+  /* Infinite Marquee */
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 24s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+  .marquee-fade-mask {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  /* Scroll Reveal & Micro-interactions */
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .delay-100 { transition-delay: 100ms; }
+  .delay-200 { transition-delay: 200ms; }
+  .delay-300 { transition-delay: 300ms; }
+
+  /* Glassmorphism & Modern Card Glow hover */
+  .glow-card {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(43, 232, 152, 0.14), rgba(25, 166, 106, 0) 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .glow-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px -10px rgba(0, 38, 30, 0.12), 0 0 0 1px rgba(43, 232, 152, 0.45);
+    border-color: rgba(43, 232, 152, 0.45);
+  }
+  .glow-card:hover::after {
+    opacity: 1;
+  }
+
+  /* Reduced Motion Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal-on-scroll {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .animate-marquee {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+</style>
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-variant/40"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between"><div class="flex items-center gap-3"><img alt="Logo officiel TAKWIRA" class="h-8 w-auto object-contain transition-transform hover:scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrCQIHJqOrE31KFrSVscW4u7gy7W1Gqb6xtGMYefmMju0zVKKtigtvuUS6m-OIqEryFhCOxd22IAJ-9rqjgxaAVGRqHEc7UPN7cw-GBwsZZF_Yg8BR80WSHOxXiSRejXGh42g3VP1tykW7CPDLd3aojzuxy65wKzLdSNLHfnueJKQOYAMGSNfJaUzFk_T_bJQxhTS6t1X33noB2Hw1GztfcYCQIhUpXiXCIP4urCRcm_"/><span class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight">TAKWIRA</span></div><nav class="hidden md:flex items-center gap-8" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2"><a aria-current="page" class="transition-all bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-4 py-2 shadow-sm" data-i18n="nav.home" data-path="landing-page" href="#">Accueil</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.features" data-path="fonctionnalites" href="#fonctionnalites">Fonctionnalités</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.app" data-path="lapp-mobile" href="#lapp-mobile">L'App Mobile</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.how" data-path="comment-ca-marche" href="#comment-ca-marche">Comment ça marche</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="nav.download" data-path="telecharger" href="#telecharger">Télécharger</a></nav><div class="flex items-center gap-3 sm:gap-4"><div aria-label="Sélecteur de langue" class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-variant/40 shadow-inner" role="group"><button class="px-2.5 py-1 rounded-full text-xs font-bold transition-all bg-primary-container text-white shadow-sm" data-lang-btn="fr" type="button">FR</button><button class="px-2.5 py-1 rounded-full text-xs font-bold transition-all text-on-surface-variant hover:text-primary" data-lang-btn="ar" type="button">تونسية</button><button class="px-2.5 py-1 rounded-full text-xs font-bold transition-all text-on-surface-variant hover:text-primary" data-lang-btn="en" type="button">EN</button></div><a class="hidden sm:inline-flex items-center justify-center h-12 px-6 rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg shadow-sm hover:bg-primary-container hover:text-on-primary hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all" data-i18n="nav.cta" data-path="telecharger" href="#telecharger">Télécharger l'App</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-secondary-fixed transition-all"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- HERO SECTION WITH LIVE AMBIENT PARTICLES & 3D INTERACTIVE SMARTPHONE -->
+<section class="relative overflow-hidden w-full pt-10 pb-20 lg:pt-16 lg:pb-32">
+<!-- Animated Ambient Mesh Gradient Blobs -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] h-[520px] bg-secondary-fixed/25 blur-[130px] rounded-full pointer-events-none -z-10 animate-mesh-1"></div>
+<div class="absolute top-1/4 -right-20 w-[550px] h-[550px] bg-primary-container/15 blur-[120px] rounded-full pointer-events-none -z-10 animate-mesh-2"></div>
+<div class="absolute bottom-10 left-10 w-[400px] h-[400px] bg-[#2be898]/10 blur-[100px] rounded-full pointer-events-none -z-10"></div>
+<!-- Subtle Floating Pitch Geometric Lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none -z-10 stroke-primary/5 select-none opacity-60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="120" id="pitchGrid" patternunits="userSpaceOnUse" width="120">
+<path d="M 120 0 L 0 0 0 120" stroke-dasharray="3 4" stroke-width="0.75"></path>
+</pattern>
+</defs>
+<rect fill="url(#pitchGrid)" height="100%" width="100%"></rect>
+<circle class="opacity-40" cx="85%" cy="30%" r="220" stroke="currentColor" stroke-width="1"></circle>
+<circle class="opacity-40" cx="85%" cy="30%" r="70" stroke="currentColor" stroke-width="1"></circle>
+</svg>
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
+<!-- Left Content: 55% width on desktop -->
+<div class="w-full lg:w-[55%] flex flex-col items-start space-y-6 reveal-on-scroll revealed">
+<!-- Pulsing badge -->
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-low shadow-sm border border-outline-variant/30 hover:border-secondary/40 transition-colors">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md text-primary font-semibold tracking-wide" data-i18n="hero.badge">
+              L'application officielle du foot amateur en Tunisie
+            </span>
+</div>
+<!-- Main Title -->
+<h1 class="font-display-lg text-display-lg text-primary tracking-tight text-balance max-w-2xl" data-i18n="hero.title">
+            Trouve ton match, réserve ton terrain, brille sur la pelouse.
+          </h1>
+<!-- Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed" data-i18n="hero.subtitle">
+            Rejoins des milliers de joueurs en Tunisie. Inscris-toi à des matchs 5v5 ou 7v7, fais scanner ton QR code à l'arrivée et suis tes stats et scores en direct.
+          </p>
+<!-- Store & Demo Buttons with Micro-interactions -->
+<div class="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
+<a class="inline-flex items-center gap-3 h-12 px-6 rounded-full bg-primary-container text-on-primary hover:bg-secondary transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105 active:scale-95 group" href="#telecharger">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed group-hover:scale-125 transition-transform duration-300">file_download</span>
+<div class="flex flex-col text-left leading-none">
+<span class="font-label-sm text-label-sm text-on-primary-container opacity-90" data-i18n="hero.appstore.sub">Télécharger sur</span>
+<span class="font-label-lg text-label-lg font-bold text-on-primary">App Store</span>
+</div>
+</a>
+<a class="inline-flex items-center gap-3 h-12 px-6 rounded-full bg-secondary text-on-secondary hover:bg-primary transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105 active:scale-95 group" href="#telecharger">
+<span class="material-symbols-outlined text-[20px] text-on-secondary group-hover:scale-125 transition-transform duration-300">android</span>
+<div class="flex flex-col text-left leading-none">
+<span class="font-label-sm text-label-sm text-on-secondary opacity-90" data-i18n="hero.gplay.sub">Disponible sur</span>
+<span class="font-label-lg text-label-lg font-bold text-on-secondary">Google Play</span>
+</div>
+</a>
+<a class="inline-flex items-center gap-2 h-12 px-5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all duration-300 hover:scale-105 active:scale-95 group" href="#comment-ca-marche">
+<span class="material-symbols-outlined text-[18px] text-secondary group-hover:rotate-12 transition-transform duration-300">play_circle</span>
+<span data-i18n="hero.demo">Découvrir la démo</span>
+</a>
+</div>
+<!-- Social Proof with Avatars & Counter -->
+<div class="pt-4 flex flex-col sm:flex-row sm:items-center gap-4">
+<div class="flex items-center -space-x-2">
+<div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center font-label-md text-label-md text-on-primary font-bold shadow-sm ring-2 ring-surface">
+                MK
+              </div>
+<div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center font-label-md text-label-md text-on-secondary font-bold shadow-sm ring-2 ring-surface">
+                YB
+              </div>
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center font-label-md text-label-md text-primary font-bold shadow-sm ring-2 ring-surface">
+                SZ
+              </div>
+<div class="w-9 h-9 rounded-full bg-on-secondary-container flex items-center justify-center font-label-md text-label-md text-on-secondary font-bold shadow-sm ring-2 ring-surface">
+                +3k
+              </div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">4.9/5</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="hero.socialproof">par plus de <strong class="text-primary font-semibold" data-counter-target="3500">3 500</strong> footeux à Tunis, Sousse et Sfax</span>
+</div>
+</div>
+</div>
+<!-- Right Content: 45% width on desktop, prominent interactive 3D Smartphone -->
+<div class="w-full lg:w-[45%] relative flex items-center justify-center min-h-[640px]">
+<!-- Discrete Floating Badge Top-Left: Live Score 4-2 -->
+<div class="absolute top-8 left-2 sm:-left-2 z-20 float-badge-1 bg-surface-container-lowest/95 backdrop-blur-md text-on-surface px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 border border-surface-variant/50 hover:scale-105 transition-transform cursor-pointer pointer-events-auto">
+<div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold shadow-sm">
+<span class="material-symbols-outlined text-[19px]">sports_soccer</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-bold text-primary" data-i18n="badge1.title">Score en direct 4 - 2</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-xs" data-i18n="badge1.sub">Malaeb One • 74'</div>
+</div>
+</div>
+<!-- Discrete Floating Badge Bottom-Right: Pass QR Validé -->
+<div class="absolute bottom-10 right-2 sm:-right-2 z-20 float-badge-2 bg-surface-container-lowest/95 backdrop-blur-md text-on-surface px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 border border-surface-variant/50 hover:scale-105 transition-transform cursor-pointer pointer-events-auto">
+<div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-sm">
+<span class="material-symbols-outlined text-[19px]">verified</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-bold text-primary" data-i18n="badge2.title">Pass QR Validé</div>
+<div class="font-body-sm text-body-sm text-secondary font-semibold text-xs" data-i18n="badge2.sub">Présence confirmée ✓</div>
+</div>
+</div>
+<!-- Smartphone 3D Prominent Scene Container -->
+<div class="relative w-full h-[620px] flex items-center justify-center">
+<div class="absolute inset-8 rounded-full bg-[#2BE898]/15 blur-3xl pointer-events-none -z-10 animate-pulse"></div>
+<!-- STITCH_THREEJS_START:ANIMATION_141 class="w-full h-[620px] max-w-[500px] mx-auto bg-transparent" -->
+<div class="w-full h-[620px] max-w-[500px] mx-auto bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_141" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_141');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  (function() {
+  const container = document.getElementById('threejs-container-ANIMATION_138') || document.currentScript.parentElement.querySelector('div') || document.querySelector('#threejs-container-phone');
+  if (!container) return;
+  
+  // Robust dimensions
+  const width = container.clientWidth || 520;
+  const height = container.clientHeight || 720;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 1000);
+  camera.position.set(0, 0.05, 5.8);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  container.innerHTML = '';
+  container.appendChild(renderer.domElement);
+
+  // Soft high-end lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
+  scene.add(ambientLight);
+
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.3);
+  dirLight.position.set(5, 8, 6);
+  scene.add(dirLight);
+
+  const rimLight = new THREE.PointLight(0x2be898, 2.2, 14);
+  rimLight.position.set(-3.8, 3.0, 3);
+  scene.add(rimLight);
+
+  const fillLight = new THREE.PointLight(0x19a66a, 1.4, 12);
+  fillLight.position.set(3.5, -2.5, 3.5);
+  scene.add(fillLight);
+
+  const rootGroup = new THREE.Group();
+  scene.add(rootGroup);
+
+  // Canvas texture generating realistic TAKWIRA App screen
+  function createPhoneScreenTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 2240;
+    const ctx = canvas.getContext('2d');
+
+    // Background
+    ctx.fillStyle = '#f8faf9';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Status bar (iOS style)
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 38px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillText('09:41', 80, 85);
+
+    // Dynamic Island
+    ctx.fillStyle = '#090d0b';
+    ctx.beginPath();
+    ctx.roundRect(400, 42, 280, 48, 24);
+    ctx.fill();
+
+    // Signal & Battery icons placeholder
+    ctx.fillStyle = '#123d32';
+    ctx.beginPath();
+    ctx.arc(950, 72, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(975, 62, 34, 18);
+
+    // Header Bar
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,0.04)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 6;
+    ctx.fillRect(50, 125, 980, 115);
+    ctx.shadowColor = 'transparent';
+
+    // Logo & Brand
+    ctx.fillStyle = '#123d32';
+    ctx.font = '900 50px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('TAKWIRA', 135, 198);
+
+    ctx.beginPath();
+    ctx.arc(92, 182, 22, 0, Math.PI * 2);
+    ctx.fillStyle = '#19a66a';
+    ctx.fill();
+
+    // Player greeting & avatar
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Mohamed B.', 710, 175);
+    ctx.fillStyle = '#166534';
+    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Joueur certifié ✓', 710, 212);
+
+    // Filter toggle chips
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.roundRect(50, 265, 980, 68, 34);
+    ctx.fill();
+
+    ctx.fillStyle = '#123d32';
+    ctx.beginPath();
+    ctx.roundRect(54, 269, 480, 60, 30);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Matchs disponibles (3)', 125, 310);
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Mes matchs (2)', 650, 310);
+
+    // Active Geo filter banner
+    ctx.fillStyle = '#e6f4ea';
+    ctx.beginPath();
+    ctx.roundRect(50, 355, 980, 75, 24);
+    ctx.fill();
+    ctx.strokeStyle = '#b7e1cd';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#123d32';
+    ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('📍 Zone : Tunis • La Marsa', 85, 402);
+    ctx.fillStyle = '#19a66a';
+    ctx.beginPath();
+    ctx.roundRect(810, 370, 190, 45, 22);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('3 terrains dispo', 832, 401);
+
+    // Card 1: Highlighted Main Match
+    ctx.fillStyle = '#123d32';
+    ctx.beginPath();
+    ctx.roundRect(50, 455, 980, 480, 36);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.beginPath();
+    ctx.roundRect(85, 490, 240, 52, 26);
+    ctx.fill();
+    ctx.fillStyle = '#2be898';
+    ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('● Prochain Match', 115, 526);
+
+    ctx.fillStyle = '#2be898';
+    ctx.beginPath();
+    ctx.roundRect(790, 490, 205, 52, 26);
+    ctx.fill();
+    ctx.fillStyle = '#0a2921';
+    ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Confirmé ✓', 830, 526);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 50px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Malaeb One — Terrain 7', 85, 610);
+
+    ctx.fillStyle = '#a7f3d0';
+    ctx.font = '500 32px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('📍 Route de la Marsa, Tunis • Ce soir à 20:00', 85, 665);
+
+    // Player gauge
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath();
+    ctx.roundRect(85, 715, 910, 18, 9);
+    ctx.fill();
+    ctx.fillStyle = '#2be898';
+    ctx.beginPath();
+    ctx.roundRect(85, 715, 870, 18, 9);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('👥 19/20 Joueurs (Dernière place !)', 85, 775);
+    ctx.fillStyle = '#2be898';
+    ctx.font = '900 38px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('30 DT', 890, 775);
+
+    // QR Pass CTA button
+    ctx.fillStyle = '#2be898';
+    ctx.beginPath();
+    ctx.roundRect(85, 815, 910, 88, 44);
+    ctx.fill();
+    ctx.fillStyle = '#0c2e25';
+    ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('📱 Afficher mon Pass QR de Check-in ➔', 185, 872);
+
+    // Section title
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 44px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Autres créneaux à La Marsa', 50, 990);
+
+    // Match Cards 2 & 3
+    const subCards = [
+      { title: 'Marsa Foot Arena', zone: 'Marsa Plage', time: 'Aujourd\'hui • 21:00', price: '25 DT', free: '6 places libres', tag: '7v7 Gazon Pro' },
+      { title: 'Carthage & Gammarth Foot', zone: 'Route Express Gammarth', time: 'Aujourd\'hui • 22:30', price: '28 DT', free: '3 places restantes', tag: '6v6 Synthétique' },
+      { title: 'Shooot Club — Berges du Lac', zone: 'Lac 2', time: 'Demain • 19:30', price: '30 DT', free: 'Dernière place !', tag: '5v5 Indoor' }
+    ];
+
+    subCards.forEach((c, idx) => {
+      const y = 1030 + idx * 300;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0,0,0,0.06)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.beginPath();
+      ctx.roundRect(50, y, 980, 265, 32);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#f0fdf4';
+      ctx.beginPath();
+      ctx.roundRect(85, y + 30, 220, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = '#166534';
+      ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(c.tag, 108, y + 60);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 40px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(c.title, 85, y + 124);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('📍 ' + c.zone + ' • ⏰ ' + c.time, 85, y + 172);
+
+      ctx.fillStyle = '#123d32';
+      ctx.font = '900 44px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(c.price, 790, y + 120);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('/ joueur', 910, y + 120);
+
+      ctx.fillStyle = idx === 2 ? '#ef4444' : '#19a66a';
+      ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('● ' + c.free, 85, y + 225);
+
+      ctx.fillStyle = '#123d32';
+      ctx.beginPath();
+      ctx.roundRect(740, y + 175, 250, 66, 33);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Réserver ➔', 795, y + 218);
+    });
+
+    // Persistent Bottom Navigation Bar
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 2040, 1080, 200);
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, 2040);
+    ctx.lineTo(1080, 2040);
+    ctx.stroke();
+
+    ctx.fillStyle = '#123d32';
+    ctx.font = 'bold 36px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('⚽ Accueil', 140, 2140);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 36px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('📅 Matchs', 480, 2140);
+    ctx.fillText('👤 Profil', 820, 2140);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    return texture;
+  }
+
+  const phoneGroup = new THREE.Group();
+  phoneGroup.scale.set(0.92, 0.92, 0.92);
+  rootGroup.add(phoneGroup);
+
+  // Phone chassis
+  const bodyGeo = new THREE.BoxGeometry(2.14, 4.42, 0.14);
+  const bodyMat = new THREE.MeshPhongMaterial({
+    color: 0x111614,
+    shininess: 95,
+    specular: 0x2be898
+  });
+  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+  phoneGroup.add(bodyMesh);
+
+  // Metallic bezel frame
+  const frameGeo = new THREE.BoxGeometry(2.20, 4.48, 0.13);
+  const frameMat = new THREE.MeshStandardMaterial({
+    color: 0x19a66a,
+    roughness: 0.22,
+    metalness: 0.85
+  });
+  const frameMesh = new THREE.Mesh(frameGeo, frameMat);
+  phoneGroup.add(frameMesh);
+
+  // Screen display
+  const screenGeo = new THREE.PlaneGeometry(2.06, 4.34);
+  const screenMat = new THREE.MeshBasicMaterial({
+    map: createPhoneScreenTexture()
+  });
+  const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+  screenMesh.position.z = 0.076;
+  phoneGroup.add(screenMesh);
+
+  // Dynamic floating soccer elements around phone
+  // Mini soccer ball in corner
+  const ballGeo = new THREE.SphereGeometry(0.26, 32, 32);
+  const ballMat = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    specular: 0x2be898,
+    shininess: 90
+  });
+  const miniBall = new THREE.Mesh(ballGeo, ballMat);
+  miniBall.position.set(-1.35, -1.6, 0.65);
+  phoneGroup.add(miniBall);
+
+  // Glowing energetic orbit ring
+  const orbitRing = new THREE.Mesh(
+    new THREE.TorusGeometry(2.65, 0.022, 16, 120),
+    new THREE.MeshBasicMaterial({ color: 0x2be898, transparent: true, opacity: 0.55 })
+  );
+  orbitRing.rotation.x = Math.PI / 2.7;
+  orbitRing.rotation.y = 0.35;
+  phoneGroup.add(orbitRing);
+
+  // Floating check-in badge on top-right
+  const badgeGroup = new THREE.Group();
+  badgeGroup.position.set(1.25, 1.5, 0.6);
+  phoneGroup.add(badgeGroup);
+
+  const badgeBg = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.36, 0.36, 0.05, 32),
+    new THREE.MeshPhongMaterial({ color: 0x123d32, shininess: 85 })
+  );
+  badgeBg.rotation.x = Math.PI / 2;
+  badgeGroup.add(badgeBg);
+
+  const ringGlow = new THREE.Mesh(
+    new THREE.TorusGeometry(0.36, 0.03, 16, 64),
+    new THREE.MeshBasicMaterial({ color: 0x2be898 })
+  );
+  badgeGroup.add(ringGlow);
+
+  // Mouse tilt interaction
+  let targetRotY = -0.14;
+  let targetRotX = 0.06;
+  let curRotY = -0.14;
+  let curRotX = 0.06;
+
+  function onMouseMove(e) {
+    const rect = container.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / (rect.width || window.innerWidth);
+    const y = (e.clientY - rect.top) / (rect.height || window.innerHeight);
+    targetRotY = (x * 2 - 1) * 0.40;
+    targetRotX = -(y * 2 - 1) * 0.28;
+  }
+  window.addEventListener('mousemove', onMouseMove);
+
+  function onResize() {
+    const w = container.clientWidth || 520;
+    const h = container.clientHeight || 720;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize);
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    curRotY += (targetRotY - curRotY) * 0.05;
+    curRotX += (targetRotX - curRotX) * 0.05;
+
+    phoneGroup.rotation.y = curRotY + Math.sin(t * 0.9) * 0.07;
+    phoneGroup.rotation.x = curRotX + Math.cos(t * 0.8) * 0.04;
+    phoneGroup.position.y = Math.sin(t * 1.5) * 0.09;
+
+    orbitRing.rotation.z = t * 0.3;
+    badgeGroup.rotation.z = Math.sin(t * 2.0) * 0.15;
+    miniBall.rotation.y = t * 1.2;
+    miniBall.rotation.x = t * 0.7;
+    miniBall.position.y = -1.6 + Math.sin(t * 2.2) * 0.12;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_141 -->
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- LIVE STATS STRIP WITH COUNTER ANIMATIONS -->
+<section class="w-full py-6 bg-surface-container-low/70 border-y border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center reveal-on-scroll revealed">
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-primary flex items-center justify-center">
+<span data-counter-target="3500">3 500</span><span>+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium" data-i18n="stats.players">Joueurs inscrits</p>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-secondary flex items-center justify-center">
+<span data-counter-target="45">45</span><span>+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium" data-i18n="stats.complexes">Complexes partenaires</p>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-primary flex items-center justify-center">
+<span data-counter-target="98">98</span><span>%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium" data-i18n="stats.satisfaction">Taux de satisfaction</p>
+</div>
+<div class="space-y-1">
+<div class="font-headline-lg text-headline-lg font-extrabold text-secondary flex items-center justify-center">
+<span data-counter-target="15">15</span><span> min</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium" data-i18n="stats.filltime">Temps moyen pour remplir un match</p>
+</div>
+</div>
+</div>
+</section>
+<!-- PARTNERS INFINITE MARQUEE TICKER -->
+<section class="w-full py-8 bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 mb-4 text-center">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest font-semibold" data-i18n="partners.title">
+    Plus de 45 complexes sportifs connectés en Tunisie
+  </p>
+</div>
+<div class="relative w-full overflow-hidden marquee-fade-mask py-2">
+<div class="animate-marquee flex items-center gap-12 md:gap-16">
+<!-- Items Set 1 -->
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">stadium</span> MALAEB ONE
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">sports</span> ARENA FOOT
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">flag</span> SHOOOT CLUB
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">bolt</span> PITCH 5 SOUSSE
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">sports_soccer</span> CARTHAGE FOOTBALL
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">trophy</span> SFAX ARENA
+    </div>
+<!-- Duplicate Set for Seamless Infinite Loop -->
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">stadium</span> MALAEB ONE
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">sports</span> ARENA FOOT
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">flag</span> SHOOOT CLUB
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">bolt</span> PITCH 5 SOUSSE
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">sports_soccer</span> CARTHAGE FOOTBALL
+    </div>
+<div class="flex items-center gap-3 font-headline-sm text-headline-sm text-primary font-bold tracking-tight opacity-75 hover:opacity-100 transition-opacity whitespace-nowrap cursor-default">
+<span class="material-symbols-outlined text-secondary text-[24px]">trophy</span> SFAX ARENA
+    </div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS SECTION WITH SCROLL REVEAL & INTERACTIVE CARDS -->
+<section class="w-full py-20 lg:py-28 relative" id="comment-ca-marche">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-16">
+<div class="text-center max-w-2xl mx-auto space-y-4 reveal-on-scroll revealed">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold" data-i18n="how.badge">
+          Simple, fluide et rapide
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-primary" data-i18n="how.title">
+          Comment organiser et jouer ton match en 3 étapes
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant" data-i18n="how.subtitle">
+          TAKWIRA a repensé de A à Z le foot amateur. Plus d'appels interminables, plus d'inconnus qui font faux bond.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col justify-between glow-card group relative overflow-hidden border border-outline-variant/20 reveal-on-scroll delay-100 revealed">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center text-on-secondary-container font-headline-md text-headline-md font-bold group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+              1
+            </div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold" data-i18n="how.step1.title">
+                Explore &amp; Réserve
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" data-i18n="how.step1.desc">
+                Choisis ton créneau, ta formule (5v5 ou 7v7) et ton terrain synthétique préféré près de chez toi. Reçois ta confirmation instantanée.
+              </p>
+</div>
+</div>
+<div class="pt-8 flex items-center gap-2 text-secondary font-label-lg text-label-lg font-semibold">
+<span data-i18n="how.step1.cta">Trouver des créneaux</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform duration-300">arrow_forward</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col justify-between glow-card group relative overflow-hidden border border-outline-variant/20 reveal-on-scroll delay-200 revealed">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center text-secondary-fixed font-headline-md text-headline-md font-bold group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+              2
+            </div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold" data-i18n="how.step2.title">
+                Check-in QR instantané
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" data-i18n="how.step2.desc">
+                Arrive au complexe et présente ton QR code unique au responsable de match. Validation de ta présence en une demi-seconde chrono.
+              </p>
+</div>
+</div>
+<div class="pt-8 flex items-center gap-2 text-primary font-label-lg text-label-lg font-semibold">
+<span data-i18n="how.step2.cta">Zéro papier, zéro stress</span>
+<span class="material-symbols-outlined text-[18px] group-hover:scale-125 transition-transform duration-300">qr_code_scanner</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm flex flex-col justify-between glow-card group relative overflow-hidden border border-outline-variant/20 reveal-on-scroll delay-300 revealed">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center text-on-secondary font-headline-md text-headline-md font-bold group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+              3
+            </div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold" data-i18n="how.step3.title">
+                Joue &amp; Suis le Score
+              </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" data-i18n="how.step3.desc">
+                Le responsable enregistre les buts en direct au bord de la pelouse. Retrouve tes stats, buts marqués et badges sur ton profil joueur.
+              </p>
+</div>
+</div>
+<div class="pt-8 flex items-center gap-2 text-secondary font-label-lg text-label-lg font-semibold">
+<span data-i18n="how.step3.cta">Stats sauvegardées à vie</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1.5 transition-transform duration-300">insights</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- KEY FEATURES SECTION WITH HOVER ELEVATION & GLOW -->
+<section class="w-full py-20 bg-surface-container-low" id="fonctionnalites">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-on-scroll revealed">
+<div class="space-y-3 max-w-xl">
+<span class="font-label-md text-label-md text-secondary uppercase font-bold tracking-wider" data-i18n="feat.badge">Fonctionnalités Clés</span>
+<h2 class="font-headline-lg text-headline-lg text-primary" data-i18n="feat.title">
+            Conçu pour les passionnés du ballon rond et les gérants de complexes.
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm" data-i18n="feat.subtitle">
+          Chaque détail a été pensé pour reproduire l'atmosphère professionnelle des grands tournois, directement sur vos terrains de quartier.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1: Joueurs -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm space-y-5 glow-card border border-outline-variant/20 reveal-on-scroll delay-100 revealed">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="feat.c1.title">Pour les Joueurs</h3>
+<p class="font-body-md text-body-md text-on-surface-variant" data-i18n="feat.c1.desc">
+              Trouve un match ouvert en moins de 2 minutes quand ton groupe habituel n'est pas au complet. Reçois des rappels WhatsApp et push pour ne jamais rater le coup d'envoi.
+            </p>
+</div>
+<ul class="space-y-2 pt-2">
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c1.li1">Recherche par ville et créneau</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c1.li2">Profil joueur avec historique complet</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c1.li3">Système de réputation et fair-play</span>
+</li>
+</ul>
+</div>
+<!-- Feature 2: Terrains & Organisateurs -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm space-y-5 glow-card border border-outline-variant/20 reveal-on-scroll delay-200 revealed">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">domain</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="feat.c2.title">Organisateurs &amp; Terrains</h3>
+<p class="font-body-md text-body-md text-on-surface-variant" data-i18n="feat.c2.desc">
+              Fini les désistements de dernière minute et les arriérés de paiement. Remplissez chaque créneau vide grâce à la communauté active de joueurs TAKWIRA.
+            </p>
+</div>
+<ul class="space-y-2 pt-2">
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c2.li1">Pointage express par scan QR code</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c2.li2">Gestion du planning et créneaux libres</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c2.li3">Notifications automatiques aux inscrits</span>
+</li>
+</ul>
+</div>
+<!-- Feature 3: Live Score & Chronomètre (Interactive Goal Simulator) -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm space-y-5 glow-card border border-outline-variant/20 reveal-on-scroll delay-300 revealed">
+<div class="flex items-center justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">timer</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span> Live Match
+</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline-sm text-headline-sm text-primary" data-i18n="feat.c3.title">Live Score &amp; Statistiques</h3>
+<p class="font-body-md text-body-md text-on-surface-variant" data-i18n="feat.c3.desc">
+              L'arbitre ou le délégué de terrain marque les buts d'un simple geste sur sa tablette ou téléphone. Les amis et suiveurs voient l'évolution en temps réel.
+            </p>
+</div>
+<!-- Interactive Goal Scorer Simulator inside card (score 4-2, terrain El Menzah) -->
+<div class="bg-surface-container rounded-xl p-3.5 space-y-2.5 border border-outline-variant/30">
+<div class="flex items-center justify-between text-xs font-bold text-on-surface-variant">
+<span>Match en direct (El Menzah)</span>
+<span class="text-secondary font-mono">74'</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest rounded-lg p-2.5 shadow-sm">
+<div class="text-left font-bold text-sm text-primary">Équipe A</div>
+<div class="flex items-center gap-3">
+<button class="w-7 h-7 rounded-full bg-surface-container-high hover:bg-secondary hover:text-white flex items-center justify-center transition-colors text-xs font-bold" id="goal-minus-btn" type="button">-</button>
+<span class="font-headline-sm text-headline-sm font-extrabold text-primary" id="sim-score-a">4</span>
+<button class="w-7 h-7 rounded-full bg-secondary text-white hover:bg-primary-container flex items-center justify-center transition-colors text-xs font-bold shadow-sm" id="goal-plus-btn" type="button">+</button>
+</div>
+<span class="text-xs font-semibold text-on-surface-variant">vs</span>
+<span class="font-headline-sm text-headline-sm font-extrabold text-primary">2</span>
+<div class="text-right font-bold text-sm text-primary">Équipe B</div>
+</div>
+<div class="text-[11px] text-secondary font-semibold text-center" id="goal-alert">Cliquez sur (+) pour simuler un but en direct !</div>
+</div>
+<ul class="space-y-2 pt-1">
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c3.li1">Chronomètre officiel et temps restant</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c3.li2">Classement des meilleurs buteurs</span>
+</li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span data-i18n="feat.c3.li3">Partage facile du résultat sur Instagram</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE PREVIEW / PRODUCT SHOWCASE SECTION WITH GLASS TILES -->
+<section class="w-full py-20 lg:py-28 overflow-hidden" id="lapp-mobile">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="bg-primary text-on-primary rounded-3xl p-8 lg:p-16 relative overflow-hidden shadow-2xl reveal-on-scroll border border-primary-fixed/20 revealed">
+<!-- Abstract Field Lines Decoration -->
+<svg class="absolute -right-20 -bottom-20 w-[500px] h-[500px] text-white/5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 200 200">
+<circle cx="100" cy="100" r="80"></circle>
+<line x1="20" x2="180" y1="100" y2="100"></line>
+<circle cx="100" cy="100" r="20"></circle>
+</svg>
+<div class="absolute -top-24 -left-24 w-80 h-80 bg-secondary/20 rounded-full blur-3xl pointer-events-none animate-mesh-1"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed/20 text-secondary-fixed font-label-md text-label-md border border-secondary-fixed/20" data-i18n="app.badge">
+              Interface Intuitive &amp; Épurée
+            </div>
+<h2 class="font-headline-lg text-headline-lg text-white" data-i18n="app.title">
+              Une application taillée pour le rythme du football moderne.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-primary-container leading-relaxed" data-i18n="app.subtitle">
+              Pas de menus compliqués. Que vous soyez sur le parking avant le coup d'envoi ou en train de célébrer la victoire au vestiaire, vous trouvez ce dont vous avez besoin en deux clics.
+            </p>
+<div class="space-y-4 pt-2">
+<div class="flex items-start gap-4 p-3 rounded-2xl hover:bg-white/5 transition-colors">
+<div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-on-secondary shrink-0 mt-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-white" data-i18n="app.p1.title">Chargement ultra-rapide</div>
+<div class="font-body-sm text-body-sm text-on-primary-container" data-i18n="app.p1.desc">Fonctionne parfaitement même avec une connexion 3G/4G instable au bord du terrain.</div>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-2xl hover:bg-white/5 transition-colors">
+<div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-on-secondary shrink-0 mt-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-white" data-i18n="app.p2.title">Matchs certifiés TAKWIRA</div>
+<div class="font-body-sm text-body-sm text-on-primary-container" data-i18n="app.p2.desc">Des terrains vérifiés, un ballon officiel fourni et des créneaux garantis.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 flex justify-center">
+<!-- App Screen Carousel / Presentation Card -->
+<div class="w-full max-w-md bg-surface text-on-surface rounded-2xl p-6 shadow-2xl space-y-6 border border-surface-variant/40 hover:scale-[1.02] transition-transform duration-300">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="app.card.stats">Statistiques Joueur</span>
+<div class="font-headline-sm text-headline-sm font-bold text-primary">Sami Trabelsi</div>
+</div>
+<div class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold shadow-sm" data-i18n="app.card.level">
+                  Niv. Or ⭐
+                </div>
+</div>
+<!-- Stats Grid with micro-interactions -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container rounded-xl p-3 text-center hover:bg-surface-container-high transition-colors">
+<div class="font-headline-md text-headline-md font-extrabold text-secondary" data-counter-target="38">38</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-[11px]" data-i18n="app.card.matches">Matchs Joués</div>
+</div>
+<div class="bg-surface-container rounded-xl p-3 text-center hover:bg-surface-container-high transition-colors">
+<div class="font-headline-md text-headline-md font-extrabold text-primary" data-counter-target="52">52</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-[11px]" data-i18n="app.card.goals">Buts Marqués</div>
+</div>
+<div class="bg-surface-container rounded-xl p-3 text-center hover:bg-surface-container-high transition-colors">
+<div class="font-headline-md text-headline-md font-extrabold text-secondary flex items-center justify-center"><span data-counter-target="89">89</span>%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-[11px]" data-i18n="app.card.wins">Victoires</div>
+</div>
+</div>
+<!-- Next Game reminder card -->
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between border border-surface-variant/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-bold shadow-sm">
+<span class="material-symbols-outlined text-[20px]">sports_soccer</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-primary font-bold" data-i18n="app.card.next">Prochain Match : 5v5 Sousse</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="app.card.nexttime">Demain à 19h30 • Terrain 2</div>
+</div>
+</div>
+<button class="h-8 px-3 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold hover:bg-primary hover:scale-105 active:scale-95 transition-all" data-i18n="app.card.qrbtn">
+                  Mon Pass QR
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TESTIMONIALS & USER REVIEWS WITH REVEAL -->
+<section class="w-full py-16 bg-surface">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-12">
+<div class="text-center max-w-xl mx-auto space-y-2 reveal-on-scroll revealed">
+<h2 class="font-headline-lg text-headline-lg text-primary" data-i18n="reviews.title">Ce qu'en pensent nos joueurs</h2>
+<p class="font-body-md text-body-md text-on-surface-variant" data-i18n="reviews.subtitle">
+          Des capitaines d'équipes et des habitués des pelouses synthétiques partagent leur expérience.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+<!-- Review 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm space-y-4 flex flex-col justify-between glow-card border border-outline-variant/20 reveal-on-scroll delay-100 revealed">
+<div class="space-y-3">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface italic leading-relaxed" data-i18n="reviews.r1.quote">
+              "Fini les galères pour trouver le 10ème joueur à 19h par SMS ! En publiant le créneau sur TAKWIRA, le slot manquant est comblé en 15 minutes par un joueur motivé."
+            </p>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold ring-2 ring-surface">
+              AM
+            </div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-primary">Ahmed Mellouli</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="reviews.r1.role">Organisateur hebdomadaire, La Marsa</div>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm space-y-4 flex flex-col justify-between glow-card border border-outline-variant/20 reveal-on-scroll delay-200 revealed">
+<div class="space-y-3">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface italic leading-relaxed" data-i18n="reviews.r2.quote">
+              "Le système de scan QR à l'accueil du complexe donne une vraie touche pro. On ne perd plus 20 minutes à chercher qui a payé et qui est là. On joue tout de suite !"
+            </p>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold ring-2 ring-surface">
+              KG
+            </div>
+<div>
+<div class="font-label-lg text-label-lg font-bold text-primary">Karim Gharbi</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="reviews.r2.role">Attaquant régulier, Sfax</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL CTA BANNER SECTION -->
+<section class="w-full py-20 lg:py-24 bg-surface-container-low" id="telecharger">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="bg-primary text-on-primary rounded-3xl p-8 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-10 reveal-on-scroll border border-primary-fixed/20 revealed">
+<!-- Ambient Radial Gradient Glow -->
+<div class="absolute -top-32 -left-32 w-80 h-80 bg-secondary/30 rounded-full blur-3xl pointer-events-none animate-mesh-1"></div>
+<div class="space-y-4 max-w-xl text-center lg:text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-fixed/20 text-secondary-fixed font-label-md text-label-md border border-secondary-fixed/20" data-i18n="cta.badge">
+            Disponible gratuitement en Tunisie
+          </div>
+<h2 class="font-headline-lg text-headline-lg text-white" data-i18n="cta.title">
+            Prêt à enfiler les crampons ce soir ?
+          </h2>
+<p class="font-body-lg text-body-lg text-on-primary-container" data-i18n="cta.subtitle">
+            Télécharge TAKWIRA maintenant sur iPhone et Android. Crée ton profil joueur en 30 secondes et trouve ton premier match dès aujourd'hui.
+          </p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+<a class="inline-flex items-center gap-3 h-12 px-6 rounded-full bg-secondary text-on-secondary hover:bg-secondary-fixed hover:text-on-secondary-fixed hover:scale-105 active:scale-95 transition-all duration-300 shadow-md group" href="#">
+<span class="material-symbols-outlined text-[22px] group-hover:scale-110 transition-transform">file_download</span>
+<div class="flex flex-col text-left leading-none">
+<span class="font-label-sm text-label-sm opacity-90">App Store</span>
+<span class="font-label-lg text-label-lg font-bold" data-i18n="cta.download">Télécharger</span>
+</div>
+</a>
+<a class="inline-flex items-center gap-3 h-12 px-6 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container hover:scale-105 active:scale-95 transition-all duration-300 shadow-md group" href="#">
+<span class="material-symbols-outlined text-[22px] text-secondary group-hover:scale-110 transition-transform">android</span>
+<div class="flex flex-col text-left leading-none">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Google Play</span>
+<span class="font-label-lg text-label-lg font-bold text-primary" data-i18n="cta.download">Télécharger</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Scan to download card -->
+<div class="bg-surface text-on-surface p-6 rounded-2xl shadow-xl flex flex-col items-center text-center space-y-3 shrink-0 border border-surface-variant/40 hover:scale-105 transition-transform duration-300">
+<div class="p-3 bg-white rounded-xl shadow-inner border border-surface-variant/20">
+<!-- Simulated Crisp SVG QR Code for fast camera scanning -->
+<svg class="w-32 h-32 text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 0h-4v2h2v4h2v-4h2v-2h-2zm-4 4h2v2h-2zm4-6h2v2h-2zm-2 2h2v2h-2zm-6-2h2v4h-2zm2 4h2v2h-2zM5 5h2v2H5V5zm12 0h2v2h-2V5zM5 17h2v2H5v-2z"></path>
+</svg>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-lg text-label-lg text-primary font-bold" data-i18n="cta.qr.title">Scanner pour installer</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px]" data-i18n="cta.qr.sub">Pointez l'appareil photo de votre smartphone</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low mt-space-xl"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-16"><div class="grid grid-cols-1 md:grid-cols-4 gap-12"><div class="space-y-4 md:col-span-1"><div class="flex items-center gap-3"><img alt="Logo officiel TAKWIRA" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCQIHJqOrE31KFrSVscW4u7gy7W1Gqb6xtGMYefmMju0zVKKtigtvuUS6m-OIqEryFhCOxd22IAJ-9rqjgxaAVGRqHEc7UPN7cw-GBwsZZF_Yg8BR80WSHOxXiSRejXGh42g3VP1tykW7CPDLd3aojzuxy65wKzLdSNLHfnueJKQOYAMGSNfJaUzFk_T_bJQxhTS6t1X33noB2Hw1GztfcYCQIhUpXiXCIP4urCRcm_"/><span class="font-headline-sm text-headline-sm text-primary uppercase">TAKWIRA</span></div><p class="font-body-md text-body-md text-on-surface-variant" data-i18n="footer.desc">La première plateforme dédiée au football amateur et de quartier en Tunisie. Organisez vos matchs, trouvez des joueurs et suivez vos statistiques de terrain en toute simplicité.</p></div><div class="space-y-3"><h3 class="font-headline-sm text-headline-sm text-on-surface" data-i18n="footer.nav">Navigation</h3><ul class="space-y-2"><li role="none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="footer.nav.features" data-path="fonctionnalites" href="#fonctionnalites">Fonctionnalités clés</a></li><li role="none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="footer.nav.app" data-path="lapp-mobile" href="#lapp-mobile">L'application iOS &amp; Android</a></li><li role="none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="footer.nav.how" data-path="comment-ca-marche" href="#comment-ca-marche">Comment organiser un match</a></li><li role="none"><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-i18n="footer.nav.pitches" data-path="terrains-partenaires" href="#">Terrains partenaires en Tunisie</a></li></ul></div><div class="space-y-3"><h3 class="font-headline-sm text-headline-sm text-on-surface" data-i18n="footer.download.title">Télécharger l'App</h3><p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="footer.download.desc">Disponible gratuitement sur smartphone pour tous les passionnés de takwira.</p><div class="flex flex-col gap-2 pt-2"><a class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:bg-surface-container-high hover:text-on-surface transition-all" href="#telecharger"><span class="material-symbols-outlined text-secondary text-[24px]">phone_iphone</span><div class="text-left"><div class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="hero.appstore.sub">Télécharger sur</div><div class="font-label-lg text-label-lg text-on-surface font-bold">App Store</div></div></a><a class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-[0_1px_8px_rgba(0,0,0,0.04)] hover:bg-surface-container-high hover:text-on-surface transition-all" href="#telecharger"><span class="material-symbols-outlined text-secondary text-[24px]">android</span><div class="text-left"><div class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="hero.gplay.sub">Disponible sur</div><div class="font-label-lg text-label-lg text-on-surface font-bold">Google Play</div></div></a></div></div><div class="space-y-3"><h3 class="font-headline-sm text-headline-sm text-on-surface" data-i18n="footer.contact.title">Communauté &amp; Contact</h3><p class="font-body-md text-body-md text-on-surface-variant" data-i18n="footer.contact.desc">Rejoignez la communauté des footballeurs amateurs partout en Tunisie (Grand Tunis, Sousse, Sfax, Bizerte...). </p><div class="flex items-center gap-3 pt-2"><a aria-label="Page Facebook" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a><a aria-label="Compte Instagram" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">photo_camera</span></a><a aria-label="Support Mail" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-secondary hover:text-on-secondary transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">mail</span></a></div></div></div><div class="mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant"><p data-i18n="footer.copyright">© 2025 TAKWIRA Tunisie. Tous droits réservés.</p><div class="flex items-center gap-6"><a class="hover:text-on-surface transition-colors" data-i18n="footer.legal" data-path="mentions-legales" href="#">Mentions légales</a><a class="hover:text-on-surface transition-colors" data-i18n="footer.privacy" data-path="confidentialite" href="#">Politique de confidentialité</a><a class="hover:text-on-surface transition-colors" data-i18n="footer.terms" data-path="conditions-utilisation" href="#">Conditions d'utilisation</a></div></div></div></footer>
+<!-- JAVASCRIPT: INTERSECTION OBSERVER, GOAL SIMULATOR, DYNAMIC COUNT-UP & I18N FR / ARABE TUNISIEN / EN -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. IntersectionObserver for Scroll Reveals
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -40px 0px',
+      threshold: 0.15
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 2. Count-up Animation for Statistics
+    const counterElements = document.querySelectorAll('[data-counter-target]');
+    let countersStarted = new Set();
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted.has(entry.target)) {
+          countersStarted.add(entry.target);
+          const target = parseInt(entry.target.getAttribute('data-counter-target'), 10);
+          animateCount(entry.target, target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    counterElements.forEach(el => counterObserver.observe(el));
+
+    function animateCount(el, target) {
+      let start = 0;
+      const duration = 1600;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        const currentVal = Math.floor(start + (target - start) * easeOut);
+        
+        el.textContent = currentVal > 999 ? currentVal.toLocaleString('fr-FR') : currentVal;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = target > 999 ? target.toLocaleString('fr-FR') : target;
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    // 3. Goal Scorer Simulator
+    const scoreAEl = document.getElementById('sim-score-a');
+    const plusBtn = document.getElementById('goal-plus-btn');
+    const minusBtn = document.getElementById('goal-minus-btn');
+    const alertEl = document.getElementById('goal-alert');
+
+    if (scoreAEl && plusBtn && minusBtn && alertEl) {
+      let scoreA = 4;
+      plusBtn.addEventListener('click', () => {
+        scoreA++;
+        scoreAEl.textContent = scoreA;
+        alertEl.textContent = '⚽ GOAL ! But enregistré en direct sur TAKWIRA !';
+        alertEl.classList.add('text-secondary', 'font-bold');
+        setTimeout(() => {
+          alertEl.textContent = 'Mise à jour instantanée pour tous les joueurs.';
+        }, 2200);
+      });
+      minusBtn.addEventListener('click', () => {
+        if (scoreA > 0) {
+          scoreA--;
+          scoreAEl.textContent = scoreA;
+          alertEl.textContent = 'Score rectifié en direct.';
+        }
+      });
+    }
+
+    // 4. Multilingual Switcher (FR / AR Tunisia / EN)
+    const translations = {
+      fr: {
+        "nav.home": "Accueil",
+        "nav.features": "Fonctionnalités",
+        "nav.app": "L'App Mobile",
+        "nav.how": "Comment ça marche",
+        "nav.download": "Télécharger",
+        "nav.cta": "Télécharger l'App",
+        "hero.badge": "L'application officielle du foot amateur en Tunisie",
+        "hero.title": "Trouve ton match, réserve ton terrain, brille sur la pelouse.",
+        "hero.subtitle": "Rejoins des milliers de joueurs en Tunisie. Inscris-toi à des matchs 5v5 ou 7v7, fais scanner ton QR code à l'arrivée et suis tes stats et scores en direct.",
+        "hero.appstore.sub": "Télécharger sur",
+        "hero.gplay.sub": "Disponible sur",
+        "hero.demo": "Découvrir la démo",
+        "hero.socialproof": 'par plus de <strong class="text-primary font-semibold" data-counter-target="3500">3 500</strong> footeux à Tunis, Sousse et Sfax',
+        "badge1.title": "Score en direct 4 - 2",
+        "badge1.sub": "Malaeb One • 74'",
+        "badge2.title": "Pass QR Validé",
+        "badge2.sub": "Présence confirmée ✓",
+        "stats.players": "Joueurs inscrits",
+        "stats.complexes": "Complexes partenaires",
+        "stats.satisfaction": "Taux de satisfaction",
+        "stats.filltime": "Temps moyen pour remplir un match",
+        "partners.title": "Plus de 45 complexes sportifs connectés en Tunisie",
+        "how.badge": "Simple, fluide et rapide",
+        "how.title": "Comment organiser et jouer ton match en 3 étapes",
+        "how.subtitle": "TAKWIRA a repensé de A à Z le foot amateur. Plus d'appels interminables, plus d'inconnus qui font faux bond.",
+        "how.step1.title": "Explore & Réserve",
+        "how.step1.desc": "Choisis ton créneau, ta formule (5v5 ou 7v7) et ton terrain synthétique préféré près de chez toi. Reçois ta confirmation instantanée.",
+        "how.step1.cta": "Trouver des créneaux",
+        "how.step2.title": "Check-in QR instantané",
+        "how.step2.desc": "Arrive au complexe et présente ton QR code unique au responsable de match. Validation de ta présence en une demi-seconde chrono.",
+        "how.step2.cta": "Zéro papier, zéro stress",
+        "how.step3.title": "Joue & Suis le Score",
+        "how.step3.desc": "Le responsable enregistre les buts en direct au bord de la pelouse. Retrouve tes stats, buts marqués et badges sur ton profil joueur.",
+        "how.step3.cta": "Stats sauvegardées à vie",
+        "feat.badge": "Fonctionnalités Clés",
+        "feat.title": "Conçu pour les passionnés du ballon rond et les gérants de complexes.",
+        "feat.subtitle": "Chaque détail a été pensé pour reproduire l'atmosphère professionnelle des grands tournois, directement sur vos terrains de quartier.",
+        "feat.c1.title": "Pour les Joueurs",
+        "feat.c1.desc": "Trouve un match ouvert en moins de 2 minutes quand ton groupe habituel n'est pas au complet. Reçois des rappels WhatsApp et push pour ne jamais rater le coup d'envoi.",
+        "feat.c1.li1": "Recherche par ville et créneau",
+        "feat.c1.li2": "Profil joueur avec historique complet",
+        "feat.c1.li3": "Système de réputation et fair-play",
+        "feat.c2.title": "Organisateurs & Terrains",
+        "feat.c2.desc": "Fini les désistements de dernière minute et les arriérés de paiement. Remplissez chaque créneau vide grâce à la communauté active de joueurs TAKWIRA.",
+        "feat.c2.li1": "Pointage express par scan QR code",
+        "feat.c2.li2": "Gestion du planning et créneaux libres",
+        "feat.c2.li3": "Notifications automatiques aux inscrits",
+        "feat.c3.title": "Live Score & Statistiques",
+        "feat.c3.desc": "L'arbitre ou le délégué de terrain marque les buts d'un simple geste sur sa tablette ou téléphone. Les amis et suiveurs voient l'évolution en temps réel.",
+        "feat.c3.li1": "Chronomètre officiel et temps restant",
+        "feat.c3.li2": "Classement des meilleurs buteurs",
+        "feat.c3.li3": "Partage facile du résultat sur Instagram",
+        "app.badge": "Interface Intuitive & Épurée",
+        "app.title": "Une application taillée pour le rythme du football moderne.",
+        "app.subtitle": "Pas de menus compliqués. Que vous soyez sur le parking avant le coup d'envoi ou en train de célébrer la victoire au vestiaire, vous trouvez ce dont vous avez besoin en deux clics.",
+        "app.p1.title": "Chargement ultra-rapide",
+        "app.p1.desc": "Fonctionne parfaitement même avec une connexion 3G/4G instable au bord du terrain.",
+        "app.p2.title": "Matchs certifiés TAKWIRA",
+        "app.p2.desc": "Des terrains vérifiés, un ballon officiel fourni et des créneaux garantis.",
+        "app.card.stats": "Statistiques Joueur",
+        "app.card.level": "Niv. Or ⭐",
+        "app.card.matches": "Matchs Joués",
+        "app.card.goals": "Buts Marqués",
+        "app.card.wins": "Victoires",
+        "app.card.next": "Prochain Match : 5v5 Sousse",
+        "app.card.nexttime": "Demain à 19h30 • Terrain 2",
+        "app.card.qrbtn": "Mon Pass QR",
+        "reviews.title": "Ce qu'en pensent nos joueurs",
+        "reviews.subtitle": "Des capitaines d'équipes et des habitués des pelouses synthétiques partagent leur expérience.",
+        "reviews.r1.quote": "\"Fini les galères pour trouver le 10ème joueur à 19h par SMS ! En publiant le créneau sur TAKWIRA, le slot manquant est comblé en 15 minutes par un joueur motivé.\"",
+        "reviews.r1.role": "Organisateur hebdomadaire, La Marsa",
+        "reviews.r2.quote": "\"Le système de scan QR à l'accueil du complexe donne une vraie touche pro. On ne perd plus 20 minutes à chercher qui a payé et qui est là. On joue tout de suite !\"",
+        "reviews.r2.role": "Attaquant régulier, Sfax",
+        "cta.badge": "Disponible gratuitement en Tunisie",
+        "cta.title": "Prêt à enfiler les crampons ce soir ?",
+        "cta.subtitle": "Télécharge TAKWIRA maintenant sur iPhone et Android. Crée ton profil joueur en 30 secondes et trouve ton premier match dès aujourd'hui.",
+        "cta.download": "Télécharger",
+        "cta.qr.title": "Scanner pour installer",
+        "cta.qr.sub": "Pointez l'appareil photo de votre smartphone",
+        "footer.desc": "La première plateforme dédiée au football amateur et de quartier en Tunisie. Organisez vos matchs, trouvez des joueurs et suivez vos statistiques de terrain en toute simplicité.",
+        "footer.nav": "Navigation",
+        "footer.nav.features": "Fonctionnalités clés",
+        "footer.nav.app": "L'application iOS & Android",
+        "footer.nav.how": "Comment organiser un match",
+        "footer.nav.pitches": "Terrains partenaires en Tunisie",
+        "footer.download.title": "Télécharger l'App",
+        "footer.download.desc": "Disponible gratuitement sur smartphone pour tous les passionnés de takwira.",
+        "footer.contact.title": "Communauté & Contact",
+        "footer.contact.desc": "Rejoignez la communauté des footballeurs amateurs partout en Tunisie (Grand Tunis, Sousse, Sfax, Bizerte...).",
+        "footer.copyright": "© 2025 TAKWIRA Tunisie. Tous droits réservés.",
+        "footer.legal": "Mentions légales",
+        "footer.privacy": "Politique de confidentialité",
+        "footer.terms": "Conditions d'utilisation"
+      },
+      ar: {
+        "nav.home": "الرئيسية",
+        "nav.features": "الميزات",
+        "nav.app": "التطبيق",
+        "nav.how": "كيفاش تخدم",
+        "nav.download": "تحميل",
+        "nav.cta": "حمّل التطبيق",
+        "hero.badge": "التطبيق الرسمي للكرة في تونس",
+        "hero.title": "القى الماتش، احجز التيران، وكوّر كيما المحترفين.",
+        "hero.subtitle": "انضم لآلاف الكوارجية في تونس. سجّل في ماتشوات 5 ضد 5 ولا 7 ضد 7، سكاني الـ QR كي توصل وتبع النتائج والأهداف لحظة بلحظة.",
+        "hero.appstore.sub": "تحميل من",
+        "hero.gplay.sub": "متوفر على",
+        "hero.demo": "شوف كيفاش تخدم",
+        "hero.socialproof": 'مع أكثر من <strong class="text-primary font-semibold" data-counter-target="3500">3 500</strong> كوارجي في تونس، سوسة وصفاقس',
+        "badge1.title": "السكور المباشر 4 - 2",
+        "badge1.sub": "ملاعب وان • 74'",
+        "badge2.title": "Pass QR مريقل",
+        "badge2.sub": "حضورك تسجل ✓",
+        "stats.players": "كوارجي مسجلين",
+        "stats.complexes": "ملاعب شريكة",
+        "stats.satisfaction": "نسبة الرضا",
+        "stats.filltime": "معدل الوقت باش يتسكر الماتش",
+        "partners.title": "أكثر من 45 مركب رياضي متصل في تونس",
+        "how.badge": "ساهلة، سريعة ومريقلة",
+        "how.title": "كيفاش تنظم وتلعب ماتشك في 3 خطوات",
+        "how.subtitle": "تكويرة بدلت مفهوم كورة الحومة. لا عاد تاليفونات لا فصعة في آخر لحظة.",
+        "how.step1.title": "لوّج واحجز",
+        "how.step1.desc": "اختار التوقيت، فورما 5v5 ولا 7v7 والتيران المعشّب القريب ليك. التأكيد يوصلك في ثانية.",
+        "how.step1.cta": "شوف الأوقات المتوفرة",
+        "how.step2.title": "سكاني الـ QR في رمشة عين",
+        "how.step2.desc": "كي توصل للمركب، وري الكود QR الخاص بيك لمسؤول الماتش، والدخول مضمون في نصف ثانية.",
+        "how.step2.cta": "لا وراق، لا تكسير راس",
+        "how.step3.title": "العب وتبع السكور",
+        "how.step3.desc": "المسؤول يسجل الأهداف مباشرة على حافة التيران. تلقى إحصائياتك وأهدافك محفوظة في بروفيلك.",
+        "how.step3.cta": "إحصائياتك محفوظة ديما",
+        "feat.badge": "أهم الخاصيات",
+        "feat.title": "مصمم لعشاق الكورة وأصحاب الملاعب في تونس.",
+        "feat.subtitle": "كل تفصيل تخدم باش يعيشك جو الماتشوات الكبيرة في تيرانات حومتك.",
+        "feat.c1.title": "للكوارجية",
+        "feat.c1.desc": "القى ماتش ناقص في دقيقتين كي صحابك يغيبوا. يجيك تذكير بالواتساب والإشعارات باش ما يفوتك شي.",
+        "feat.c1.li1": "بحث بالمدينة والوقت",
+        "feat.c1.li2": "بروفيل كوارجي وتاريخ الماتشوات",
+        "feat.c1.li3": "نظام تقييم اللعب النظيف",
+        "feat.c2.title": "للمنظمين وأصحاب التيرانات",
+        "feat.c2.desc": "ودّع الغيابات المفاجئة. عمّر كل سوايع الفراغ بفضل مجتمع تكويرة النشيط.",
+        "feat.c2.li1": "تسجيل الحضور بمسح الـ QR",
+        "feat.c2.li2": "تصرف ساهل في التوقيت والتيرانات",
+        "feat.c2.li3": "إشعارات فورية للاعبين المسجلين",
+        "feat.c3.title": "السكور المباشر والإحصائيات",
+        "feat.c3.desc": "الحكم ولا منسق التيران يسجل البونتو بلمسة واحدة. صحابك والجمهور يتبعوا السكور مباشرة.",
+        "feat.c3.li1": "كونتور رسمي والوقت المتبقي",
+        "feat.c3.li2": "ترتيب الهدافين في تونس",
+        "feat.c3.li3": "بارطاجي النتيجة في إنستغرام",
+        "app.badge": "تطبيق ساهل وعصري",
+        "app.title": "تطبيق مخدوم على ريتم الكورة الحقيقية.",
+        "app.subtitle": "من غير تعقيد، سوا في البارك قبل الماتش ولا في الفيستيار تحتفل بالربح، تلقى كل شي بزوز كليكات.",
+        "app.p1.title": "خفيف ويتحل في رمشة عين",
+        "app.p1.desc": "يخدم حتى بأنترنات ضعيفة في التيران.",
+        "app.p2.title": "ماتشوات مضمونة ومصدقة",
+        "app.p2.desc": "تيرانات مراقبة، كورة رسمية وساعة مضمونة.",
+        "app.card.stats": "إحصائيات اللاعب",
+        "app.card.level": "مستوى ذهبي ⭐",
+        "app.card.matches": "ماتشوات ملعوبة",
+        "app.card.goals": "أهداف مسجلة",
+        "app.card.wins": "انتصارات",
+        "app.card.next": "الماتش الجاي : 5v5 سوسة",
+        "app.card.nexttime": "غدوة 19:30 • تيران 2",
+        "app.card.qrbtn": "كود الـ QR متاعي",
+        "reviews.title": "شنوة يقولوا الكوارجية علينا",
+        "reviews.subtitle": "كباتن فرق ولاعبين يشاركونا تجربتهم مع تكويرة.",
+        "reviews.r1.quote": "\"ما عادش نحير كي يغيب اللاعب العاشر مع السبعة متاع العشية! نحط الإعلان في تكويرة، في ربع ساعة يتعمر الماتش بلاعب حاضر.\"",
+        "reviews.r1.role": "منظم أسبوعي، المرسى",
+        "reviews.r2.quote": "\"حكاية الـ QR في الاستقبال احترافية برشة. ما عادش نضيعوا 20 دقيقة شكون دفع وشكون جاء، ندخلوا نكوروا ديريكت!\"",
+        "reviews.r2.role": "مهاجم، صفاقس",
+        "cta.badge": "متوفر بلاش في كامل تراب تونس",
+        "cta.title": "حاضر باش تكوّر الليلة ؟",
+        "cta.subtitle": "حمّل تطبيق تكويرة توا على آيفون وأندرويد. اصنع بروفيلك في 30 ثانية والقى أول ماتش ليك الليلة.",
+        "cta.download": "تحميل",
+        "cta.qr.title": "سكاني باش تصب التطبيق",
+        "cta.qr.sub": "وجّه كاميرا تاليفونك للكود",
+        "footer.desc": "المنصة الأولى المخصصة لكورة الحومة والملاعب المعشبة في تونس. نظم ماتشواتك، القى كوارجية وتبع إحصائياتك بكل سهولة.",
+        "footer.nav": "أقسام الموقع",
+        "footer.nav.features": "أهم الميزات",
+        "footer.nav.app": "التطبيق على iOS وأندرويد",
+        "footer.nav.how": "كيفاش تنظم ماتش",
+        "footer.nav.pitches": "الملاعب الشريكة في تونس",
+        "footer.download.title": "حمّل التطبيق",
+        "footer.download.desc": "متوفر مجاناً على الهواتف لكل مغروم بالتكويرة.",
+        "footer.contact.title": "المجتمع والتواصل",
+        "footer.contact.desc": "انضم لمجتمع الكوارجية في تونس الكبرى، سوسة، صفاقس، بنزرت وكل بلاصة.",
+        "footer.copyright": "© 2025 TAKWIRA تونس. جميع الحقوق محفوظة.",
+        "footer.legal": "إشعار قانوني",
+        "footer.privacy": "سياسة الخصوصية",
+        "footer.terms": "شروط الاستخدام"
+      },
+      en: {
+        "nav.home": "Home",
+        "nav.features": "Features",
+        "nav.app": "Mobile App",
+        "nav.how": "How it works",
+        "nav.download": "Download",
+        "nav.cta": "Get the App",
+        "hero.badge": "The official amateur football app in Tunisia",
+        "hero.title": "Find your match, book your pitch, shine on the turf.",
+        "hero.subtitle": "Join thousands of players across Tunisia. Sign up for 5v5 or 7v7 games, scan your QR code on arrival, and track live scores and stats.",
+        "hero.appstore.sub": "Download on",
+        "hero.gplay.sub": "Available on",
+        "hero.demo": "Watch Demo",
+        "hero.socialproof": 'by over <strong class="text-primary font-semibold" data-counter-target="3500">3,500</strong> players in Tunis, Sousse & Sfax',
+        "badge1.title": "Live Score 4 - 2",
+        "badge1.sub": "Malaeb One • 74'",
+        "badge2.title": "QR Pass Validated",
+        "badge2.sub": "Attendance verified ✓",
+        "stats.players": "Registered players",
+        "stats.complexes": "Partner complexes",
+        "stats.satisfaction": "Satisfaction rate",
+        "stats.filltime": "Average time to fill a match",
+        "partners.title": "Over 45 connected sports complexes in Tunisia",
+        "how.badge": "Simple, smooth & fast",
+        "how.title": "How to organize and play your match in 3 steps",
+        "how.subtitle": "TAKWIRA redesigned amateur football from A to Z. No more endless calls or last-minute no-shows.",
+        "how.step1.title": "Explore & Book",
+        "how.step1.desc": "Pick your time slot, format (5v5 or 7v7), and favorite artificial turf pitch nearby. Get instant confirmation.",
+        "how.step1.cta": "Find time slots",
+        "how.step2.title": "Instant QR Check-in",
+        "how.step2.desc": "Arrive at the complex and show your unique QR code to the match host. Attendance validated in half a second.",
+        "how.step2.cta": "Zero paper, zero stress",
+        "how.step3.title": "Play & Track Score",
+        "how.step3.desc": "The host records goals live from the sidelines. View your stats, goals, and badges on your player profile.",
+        "how.step3.cta": "Lifetime saved stats",
+        "feat.badge": "Key Features",
+        "feat.title": "Built for football lovers and sports complex managers.",
+        "feat.subtitle": "Every detail is crafted to bring the pro tournament atmosphere straight to your neighborhood pitches.",
+        "feat.c1.title": "For Players",
+        "feat.c1.desc": "Find an open match in under 2 minutes when your usual squad is short. Get WhatsApp and push reminders so you never miss kickoff.",
+        "feat.c1.li1": "Search by city and time slot",
+        "feat.c1.li2": "Player profile with full history",
+        "feat.c1.li3": "Reputation and fair-play system",
+        "feat.c2.title": "Organizers & Pitches",
+        "feat.c2.desc": "No more last-minute dropouts or unpaid slots. Fill every empty pitch hour with TAKWIRA's active player community.",
+        "feat.c2.li1": "Express QR code check-in",
+        "feat.c2.li2": "Schedule & open slot management",
+        "feat.c2.li3": "Automated player notifications",
+        "feat.c3.title": "Live Score & Stats",
+        "feat.c3.desc": "The referee or pitch host logs goals with a single tap on their phone or tablet. Friends and followers watch live.",
+        "feat.c3.li1": "Official timer & remaining time",
+        "feat.c3.li2": "Top scorers leaderboard",
+        "feat.c3.li3": "Easy Instagram result sharing",
+        "app.badge": "Intuitive & Clean Interface",
+        "app.title": "An app tailored for the pace of modern football.",
+        "app.subtitle": "No cluttered menus. Whether you're in the parking lot before kickoff or celebrating in the locker room, find what you need in two taps.",
+        "app.p1.title": "Ultra-fast loading",
+        "app.p1.desc": "Works smoothly even on unstable 3G/4G connections pitchside.",
+        "app.p2.title": "TAKWIRA Certified Matches",
+        "app.p2.desc": "Verified pitches, official match ball provided, and guaranteed slots.",
+        "app.card.stats": "Player Statistics",
+        "app.card.level": "Gold Tier ⭐",
+        "app.card.matches": "Matches Played",
+        "app.card.goals": "Goals Scored",
+        "app.card.wins": "Win Rate",
+        "app.card.next": "Next Match: 5v5 Sousse",
+        "app.card.nexttime": "Tomorrow at 7:30 PM • Pitch 2",
+        "app.card.qrbtn": "My QR Pass",
+        "reviews.title": "What our players say",
+        "reviews.subtitle": "Team captains and regular turf players share their experience.",
+        "reviews.r1.quote": "\"No more stressing by SMS at 7 PM to find a 10th player! Posting the slot on TAKWIRA fills the spot in 15 minutes with a motivated player.\"",
+        "reviews.r1.role": "Weekly organizer, La Marsa",
+        "reviews.r2.quote": "\"The QR scan check-in at the complex reception feels truly pro. We no longer waste 20 minutes figuring out who paid and who's here. We play right away!\"",
+        "reviews.r2.role": "Regular striker, Sfax",
+        "cta.badge": "Available for free in Tunisia",
+        "cta.title": "Ready to lace up your boots tonight?",
+        "cta.subtitle": "Download TAKWIRA now on iPhone and Android. Create your player profile in 30 seconds and find your first match today.",
+        "cta.download": "Download",
+        "cta.qr.title": "Scan to install",
+        "cta.qr.sub": "Point your smartphone camera",
+        "footer.desc": "The #1 platform dedicated to amateur and neighborhood football in Tunisia. Organize matches, find players, and track your pitch stats effortlessly.",
+        "footer.nav": "Navigation",
+        "footer.nav.features": "Key Features",
+        "footer.nav.app": "iOS & Android App",
+        "footer.nav.how": "How to organize a match",
+        "footer.nav.pitches": "Partner pitches in Tunisia",
+        "footer.download.title": "Get the App",
+        "footer.download.desc": "Available for free on mobile for all takwira enthusiasts.",
+        "footer.contact.title": "Community & Contact",
+        "footer.contact.desc": "Join the amateur football community across Tunisia (Greater Tunis, Sousse, Sfax, Bizerte...).",
+        "footer.copyright": "© 2025 TAKWIRA Tunisia. All rights reserved.",
+        "footer.legal": "Legal Notice",
+        "footer.privacy": "Privacy Policy",
+        "footer.terms": "Terms of Use"
+      }
+    };
+
+    const langButtons = document.querySelectorAll('[data-lang-btn]');
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      if (lang === 'ar') {
+        document.documentElement.dir = 'rtl';
+      } else {
+        document.documentElement.dir = 'ltr';
+      }
+      const dict = translations[lang] || translations.fr;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          if (key === 'hero.socialproof') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      langButtons.forEach(btn => {
+        const isActive = btn.getAttribute('data-lang-btn') === lang;
+        if (isActive) {
+          btn.classList.add('bg-primary-container', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-on-surface-variant', 'hover:text-primary');
+        } else {
+          btn.classList.remove('bg-primary-container', 'text-white', 'shadow-sm');
+          btn.classList.add('text-on-surface-variant', 'hover:text-primary');
+        }
+      });
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.getAttribute('data-lang-btn'));
+      });
+    });
+  });
+</script>
+</body></html>
