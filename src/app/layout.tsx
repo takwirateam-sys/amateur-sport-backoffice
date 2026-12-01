@@ -1,32 +1,48 @@
 
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
+import { Sidebar } from "@/components/layout/Sidebar";
+import { Header } from "@/components/layout/Header";
+import PageSkeleton from "@/components/ui/PageSkeleton";
+import { authorizeAdmin } from "@/lib/auth/authorize-admin";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+async function DashboardLayoutContent({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const user = await authorizeAdmin();
 
-export const metadata: Metadata = {
-  title: "TAKWIRA Admin",
-  description: "Plateforme d'administration TAKWIRA",
-};
+  if (!user) {
+    redirect("/login?error=unauthorized");
+  }
 
-export default function RootLayout({
+  return (
+    <div className="min-h-screen bg-[#F9FAF8]">
+      <Sidebar />
+
+      <div className="min-h-screen pl-[264px]">
+        <Header />
+
+        <main className="p-5 sm:p-8">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${jakarta.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen antialiased">{children}</body>
-    </html>
+    <Suspense fallback={<PageSkeleton cards={3} rows={6} />}>
+      <DashboardLayoutContent>
+        {children}
+      </DashboardLayoutContent>
+    </Suspense>
   );
 }
