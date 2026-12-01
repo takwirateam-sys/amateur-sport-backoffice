@@ -18,9 +18,11 @@ export default function DashboardHeader() {
 
       <div className="flex items-center gap-2 rounded-xl border border-[#E2E8E0] bg-white px-4 py-2.5 text-sm text-[#5C6E65] shadow-sm">
         <Clock3 size={16} />
-        {new Intl.DateTimeFormat("fr-FR", {
-          dateStyle: "long",
-        }).format(new Date())}
+        <span suppressHydrationWarning>
+          {new Intl.DateTimeFormat("fr-FR", {
+            dateStyle: "long",
+          }).format(new Date())}
+        </span>
       </div>
     </section>
   );
