@@ -140,7 +140,7 @@ export default function StadiumManagement() {
 
       {formOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0F1E19]/60 p-4 backdrop-blur-sm">
-          <div className="my-auto w-full max-w-2xl rounded-3xl border border-[#E2E8E0] bg-white p-6 shadow-2xl">
+          <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E2E8E0] bg-white p-6 shadow-2xl">
             <h2 className="text-xl font-extrabold text-[#123D32]">
               {editing ? "Modifier le stade" : "Ajouter un stade"}
             </h2>

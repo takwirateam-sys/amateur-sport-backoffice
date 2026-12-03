@@ -46,7 +46,7 @@ export default function OrganizerFormModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0F1E19]/50 p-4 backdrop-blur-sm">
-      <div className="my-auto w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-3xl bg-white shadow-2xl">
         <div className="flex items-center justify-between bg-[#123D32] px-6 py-5 text-white">
           <div>
             <h2 className="text-lg font-bold">

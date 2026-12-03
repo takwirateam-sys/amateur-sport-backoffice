@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, LogOut, ChevronRight } from "lucide-react";
+import { Bell, LogOut, ChevronRight, Menu } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 const pageLabels: Record<string, string> = {
@@ -16,7 +16,11 @@ const pageLabels: Record<string, string> = {
   "/settings": "Paramètres",
 };
 
-export function Header() {
+export function Header({ menuButtonRef, onMenuOpen, menuOpen = false }: {
+  menuButtonRef?: Ref<HTMLButtonElement>;
+  onMenuOpen?: () => void;
+  menuOpen?: boolean;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [loading, setLoading] = useState(false);
@@ -49,6 +53,9 @@ export function Header() {
 
       {/* Breadcrumb */}
       <div className="flex min-w-0 items-center gap-3">
+        <button ref={menuButtonRef} type="button" onClick={onMenuOpen} aria-label="Ouvrir le menu" aria-controls="dashboard-sidebar" aria-expanded={menuOpen} className="shrink-0 rounded-xl p-2 text-[#5C6E65] transition hover:bg-[#F0F9F4] lg:hidden">
+          <Menu size={22} />
+        </button>
         <span className="hidden text-sm font-medium text-[#829187] sm:block">
           Espace administration
         </span>

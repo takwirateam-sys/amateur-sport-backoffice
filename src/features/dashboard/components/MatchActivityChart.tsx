@@ -33,11 +33,11 @@ export default function MatchActivityChart({
         </div>
       </div>
 
-      <div className="mt-8 flex h-48 items-end justify-around gap-3">
+      <div className="mt-8 flex h-48 items-end justify-around gap-1 sm:gap-3">
         {activity.map((item) => (
           <div
             key={item.label}
-            className="flex h-full flex-1 flex-col items-center justify-end gap-2"
+            className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2"
           >
             <span className="text-xs font-semibold text-[#123D32]">
               {item.count}

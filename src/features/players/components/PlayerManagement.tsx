@@ -363,7 +363,7 @@ export default function PlayerManagement() {
       {/* Details modal */}
       {selected && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F1E19]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-[#123D32]">Profil joueur</h2>
               <button onClick={() => setSelected(null)} className="rounded-lg p-2 text-[#6B7280] hover:bg-[#F4F8F4]">
@@ -376,9 +376,9 @@ export default function PlayerManagement() {
                   <img src={selected.avatar_path} alt="" className="h-full w-full object-cover" />
                 ) : <UserRound size={28} />}
               </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#123D32]">{selected.full_name || "Sans nom"}</h3>
-                <p className="mt-1 text-sm text-[#6B7280]">{selected.phone || "Téléphone indisponible"}</p>
+              <div className="min-w-0">
+                <h3 className="break-words text-xl font-bold text-[#123D32]">{selected.full_name || "Sans nom"}</h3>
+                <p className="mt-1 break-words text-sm text-[#6B7280]">{selected.phone || "Téléphone indisponible"}</p>
                 <span className={`mt-2 inline-flex rounded-full px-3 py-1 text-xs font-semibold ${selected.is_active ? "bg-[#E8F5E9] text-[#16834F]" : "bg-red-50 text-red-600"}`}>
                   {selected.is_active ? "Compte actif" : "Compte désactivé"}
                 </span>
@@ -409,7 +409,7 @@ export default function PlayerManagement() {
       {/* Edit modal */}
       {editing && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0F1E19]/50 p-4 backdrop-blur-sm">
-          <form onSubmit={handleSave} className="w-full max-w-lg space-y-5 rounded-2xl bg-white p-6 shadow-2xl">
+          <form onSubmit={handleSave} className="max-h-[calc(100dvh-2rem)] w-full max-w-lg space-y-5 overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-[#123D32]">Modifier le joueur</h2>
@@ -462,7 +462,7 @@ export default function PlayerManagement() {
       {/* Delete modal */}
       {deleting && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0F1E19]/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+          <div className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
               <Trash2 size={22} />
             </div>

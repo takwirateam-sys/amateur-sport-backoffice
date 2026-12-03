@@ -75,7 +75,7 @@ export default function PitchManager({
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#0F1E19]/60 p-4 backdrop-blur-sm">
-      <div className="my-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-[#E2E8E0] bg-white shadow-2xl shadow-[#123D32]/20">
+      <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E2E8E0] bg-white shadow-2xl shadow-[#123D32]/20">
 
         {/* Header */}
         <div className="flex items-center justify-between bg-[#123D32] px-6 py-5 text-white">
@@ -84,11 +84,11 @@ export default function PitchManager({
               <MapPin className="text-[#2BE898]" size={22} />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h2 className="text-lg font-bold">
                 Gestion des terrains
               </h2>
-              <p className="mt-0.5 text-xs text-white/60">
+              <p className="mt-0.5 break-words text-xs text-white/60">
                 {stadium.name_fr}
               </p>
             </div>

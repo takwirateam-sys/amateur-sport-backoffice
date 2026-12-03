@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { Header } from "@/components/layout/Header";
+import { DashboardShell } from "@/components/layout/DashboardShell";
 import { authorizeAdmin } from "@/lib/auth/authorize-admin";
 
 async function AdminGuard({ children }: { children: React.ReactNode }) {
@@ -22,18 +21,10 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-screen bg-[#F9FAF8]">
-      <Sidebar />
-
-      <div className="min-h-screen pl-[264px]">
-        <Header />
-
-        <main className="p-5 sm:p-8">
-          <Suspense fallback={null}>
-            <AdminGuard>{children}</AdminGuard>
-          </Suspense>
-        </main>
-      </div>
-    </div>
+    <DashboardShell>
+      <Suspense fallback={null}>
+        <AdminGuard>{children}</AdminGuard>
+      </Suspense>
+    </DashboardShell>
   );
 }

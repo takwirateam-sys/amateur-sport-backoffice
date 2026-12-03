@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import type { Ref } from "react";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -12,6 +13,7 @@ import {
   Settings,
   ShieldCheck,
   MapPin,
+  X,
 } from "lucide-react";
 
 const navigation = [
@@ -43,11 +45,19 @@ const navigation = [
 
 ];
 
-export function Sidebar() {
+export function Sidebar({ ref, menuOpen = false, onNavigate }: {
+  ref?: Ref<HTMLElement>;
+  menuOpen?: boolean;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r border-[#E2E8E0] bg-white text-[#1A2E26]">
+    <aside
+      ref={ref}
+      id="dashboard-sidebar"
+      className={`fixed inset-y-0 left-0 z-50 flex w-[264px] max-w-[calc(100vw-2rem)] flex-col border-r border-[#E2E8E0] bg-white text-[#1A2E26] transition-transform duration-200 lg:z-40 lg:max-w-none lg:translate-x-0 lg:visible ${menuOpen ? "translate-x-0 visible" : "invisible -translate-x-full"}`}
+    >
 
       {/* Logo */}
       <div className="flex h-[84px] shrink-0 items-center gap-3 border-b border-[#ECEFEA] px-6">
@@ -68,6 +78,9 @@ export function Sidebar() {
               TN
             </span>
           </div>
+          <button type="button" onClick={onNavigate} aria-label="Fermer le menu" className="rounded-lg p-2 text-[#526259] hover:bg-[#F6F8F5] lg:hidden">
+            <X size={20} />
+          </button>
           <p className="mt-0.5 text-[11px] font-medium text-[#19A66A]">
             Espace Administration
           </p>
@@ -94,6 +107,7 @@ export function Sidebar() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-3 transition-all duration-200 ${
                   active
@@ -128,6 +142,7 @@ export function Sidebar() {
       <div className="shrink-0 border-t border-[#ECEFEA] p-4">
         <Link
           href="/settings"
+          onClick={onNavigate}
           className={`flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-semibold transition ${
             pathname.startsWith("/settings")
               ? "bg-[#F0F9F4] text-[#123D32]"

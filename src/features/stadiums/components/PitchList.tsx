@@ -53,17 +53,17 @@ export default function PitchList({
           key={pitch.id}
           className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E2E8E0] bg-white p-4 transition hover:border-[#B8D7C2] hover:shadow-sm sm:flex-row sm:items-center"
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F5E9] text-[#19A66A]">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F5E9] text-[#19A66A]">
               <MapPin size={19} />
             </div>
 
-            <div>
-              <p className="text-sm font-bold text-[#0F1E19]">
+            <div className="min-w-0">
+              <p className="break-words text-sm font-bold text-[#0F1E19]">
                 {pitch.name_fr}
               </p>
 
-              <p className="mt-0.5 text-xs text-[#5C6E65]" dir="rtl">
+              <p className="mt-0.5 break-words text-xs text-[#5C6E65]" dir="rtl">
                 {pitch.name_ar || "—"}
               </p>
 

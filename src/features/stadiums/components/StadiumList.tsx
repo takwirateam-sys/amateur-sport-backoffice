@@ -31,7 +31,7 @@ export default function StadiumList({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-[650px] text-left text-sm">
         <thead className="bg-[#F9FAF8] text-[11px] uppercase tracking-wider text-[#5C6E65]">
           <tr>
             <th className="px-5 py-4 font-bold">Stade</th>

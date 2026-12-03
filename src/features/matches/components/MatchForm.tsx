@@ -47,7 +47,7 @@ export default function MatchForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0F1E19]/50 p-4 backdrop-blur-sm">
-      <div className="my-auto w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <div className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
         <div className="flex items-center justify-between bg-[#123D32] px-6 py-5 text-white">
           <div>
             <p className="text-xs font-medium text-[#A7F3D0]">
@@ -317,7 +317,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <label className="block space-y-2">
+    <label className="block min-w-0 space-y-2">
       <span className="block text-xs font-semibold text-[#52645B]">
         {label}
       </span>
