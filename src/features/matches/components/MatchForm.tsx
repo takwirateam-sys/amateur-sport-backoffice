@@ -3,7 +3,7 @@
 
 import { useState, type ReactNode, type SelectHTMLAttributes } from "react";
 import { ChevronDown, Loader2, X } from "lucide-react";
-import type { Match } from "../types/match.types";
+import type { Match, MatchFormat } from "../types/match.types";
 
 type MatchFormProps = {
   match: Match | null;
@@ -14,6 +14,13 @@ type MatchFormProps = {
   error: string;
   onClose: () => void;
   onSubmit: (data: FormData) => Promise<void>;
+};
+
+const CAPACITY_BY_FORMAT: Record<MatchFormat, number> = {
+  "5v5": 10,
+  "6v6": 12,
+  "7v7": 14,
+  "8v8": 16,
 };
 
 const inputClass =
@@ -40,6 +47,8 @@ export default function MatchForm({
     pitches.find((pitch) => pitch.id === match?.pitch_id)?.venue_id ?? "";
 
   const [selectedVenue, setSelectedVenue] = useState(initialVenue);
+  const [selectedFormat, setSelectedFormat] = useState<MatchFormat>(match?.format ?? "5v5");
+  const [capacity, setCapacity] = useState(match?.capacity ?? 10);
 
   const availablePitches = pitches.filter(
     (pitch) => pitch.venue_id === selectedVenue
@@ -104,9 +113,19 @@ export default function MatchForm({
               </Field>
 
               <Field label="Format *">
-                <SelectField name="format" defaultValue={match?.format ?? "5v5"}>
+                <SelectField
+                  name="format"
+                  value={selectedFormat}
+                  onChange={(event) => {
+                    const nextFormat = event.target.value as MatchFormat;
+                    setSelectedFormat(nextFormat);
+                    setCapacity(CAPACITY_BY_FORMAT[nextFormat]);
+                  }}
+                >
                   <option value="5v5">5 contre 5</option>
+                  <option value="6v6">6 contre 6</option>
                   <option value="7v7">7 contre 7</option>
+                  <option value="8v8">8 contre 8</option>
                 </SelectField>
               </Field>
 
@@ -116,7 +135,8 @@ export default function MatchForm({
                   type="number"
                   min="1"
                   required
-                  defaultValue={match?.capacity ?? 10}
+                  value={capacity}
+                  onChange={(event) => setCapacity(Number(event.target.value))}
                   className={inputClass}
                 />
               </Field>
