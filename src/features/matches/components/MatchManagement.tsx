@@ -8,6 +8,7 @@ import { useMatches } from "../hooks/useMatches";
 import type {
   Match,
   MatchInput,
+  MatchFormat,
   MatchStatus,
 } from "../types/match.types";
 
@@ -96,7 +97,7 @@ export default function MatchManagement() {
         title_ar: String(formData.get("title_ar")).trim(),
         starts_at: new Date(startsAt).toISOString(),
         ends_at: new Date(endsAt).toISOString(),
-        format: String(formData.get("format")) as "5v5" | "7v7",
+        format: String(formData.get("format")) as MatchFormat,
         capacity: Number(formData.get("capacity")),
         waitlist_capacity: Number(formData.get("waitlist_capacity")),
         price_millimes: Math.round(
