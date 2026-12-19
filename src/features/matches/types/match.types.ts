@@ -1,6 +1,6 @@
 
 export type MatchStatus = "draft" | "published" | "cancelled" | "completed";
-export type MatchFormat = "5v5" | "7v7";
+export type MatchFormat = "5v5" | "6v6" | "7v7" | "8v8";
 export type PaymentMethod = "on_site" | "online";
 
 export type Match = {
