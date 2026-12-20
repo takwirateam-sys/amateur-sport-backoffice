@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   BellRing,
-  Check,
   ChevronRight,
   Languages,
   LoaderCircle,
@@ -219,7 +218,7 @@ export default function NotificationsManagement({
     }
   }
 
-  async function saveTranslation(event: React.FormEvent<HTMLFormElement>) {
+  async function saveTranslation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selected) return;
 
@@ -317,6 +316,10 @@ export default function NotificationsManagement({
           </p>
         </div>
       </section>
+
+      <div className="rounded-xl border border-[#F2D9A6] bg-[#FFFAEB] px-4 py-3 text-xs leading-5 text-[#8A5A13]">
+        Le canal push reste en préparation : ce panneau permet de configurer son activation par modèle, mais le service d’envoi Expo n’est pas encore déployé. Les notifications internes continuent de fonctionner indépendamment.
+      </div>
 
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(270px,0.82fr)_minmax(0,1.7fr)]">
         <aside className="overflow-hidden rounded-2xl border border-[#E2E8E0] bg-white shadow-[0_4px_20px_rgba(18,61,50,0.035)]">
@@ -479,6 +482,10 @@ export default function NotificationsManagement({
                   placeholder={language === "fr" ? "Ex. : Ton match approche !" : "مثال: مباراتك تقترب!"}
                 />
                 <p className="mt-1 text-right text-[10px] text-[#91A096]">{title.length}/120</p>
+              </div>
+
+              <div className="rounded-xl border border-[#E8EEE9] bg-[#F8FAF8] px-4 py-3 text-xs leading-5 text-[#687970]">
+                Le moteur actuel ajoute le nom du match au titre lorsqu’il est disponible. Les variables de modèle telles que {"{{match_date}}"} ou {"{{match_time}}"} ne sont pas encore remplacées automatiquement : ne les utilisez pas dans le texte pour le moment.
               </div>
 
               <div>
