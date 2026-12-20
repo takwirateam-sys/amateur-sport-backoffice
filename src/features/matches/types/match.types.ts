@@ -23,6 +23,7 @@ export type Match = {
   pitch_name: string;
   stadium_name: string;
   organizer_name: string | null;
+  google_maps_url: string | null;
 };
 
 export type MatchInput = {
@@ -38,6 +39,7 @@ export type MatchInput = {
   status: MatchStatus;
   organizer_id: string;
   pitch_id: string;
+  google_maps_url: string | null;
 };
 
 export type MatchOption = {
