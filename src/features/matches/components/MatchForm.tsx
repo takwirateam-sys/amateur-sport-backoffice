@@ -220,6 +220,20 @@ export default function MatchForm({
                   ))}
                 </SelectField>
               </Field>
+
+              <Field label="Lien Google Maps du stade">
+                <input
+                  name="google_maps_url"
+                  type="url"
+                  inputMode="url"
+                  defaultValue={match?.google_maps_url ?? ""}
+                  placeholder="https://maps.app.goo.gl/..."
+                  className={inputClass}
+                />
+                <p className="text-xs text-[#829087]">
+                  Colle le lien de partage Google Maps pour guider les joueurs jusqu'au stade.
+                </p>
+              </Field>
             </div>
           </div>
 
