@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { authorizeAdmin } from "@/lib/auth/authorize-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getUnsupportedNotificationVariables } from "@/features/notifications/lib/template-variables";
 
 const templateUpdateSchema = z.object({
   kind: z.literal("template"),
@@ -88,6 +89,35 @@ export async function PATCH(request: Request) {
     }
 
     return NextResponse.json({ template: data });
+  }
+
+  const { data: template, error: templateError } = await supabase
+    .from("notification_templates")
+    .select("code")
+    .eq("id", parsed.data.template_id)
+    .maybeSingle();
+
+  if (templateError || !template) {
+    return NextResponse.json(
+      { error: "Modèle de notification introuvable." },
+      { status: 404 }
+    );
+  }
+
+  const unsupportedVariables = getUnsupportedNotificationVariables(
+    template.code,
+    parsed.data.title,
+    parsed.data.body
+  );
+
+  if (unsupportedVariables.length > 0) {
+    return NextResponse.json(
+      {
+        error: `Variables inconnues ou indisponibles pour cet événement : ${unsupportedVariables.join(", ")}`,
+        variables: unsupportedVariables,
+      },
+      { status: 400 }
+    );
   }
 
   const { data, error } = await supabase
