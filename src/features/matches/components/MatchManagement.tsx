@@ -132,8 +132,8 @@ export default function MatchManagement() {
           host === "maps.app.goo.gl" ||
           host === "goo.gl" ||
           host === "maps.google.com" ||
-          /^maps\\.google\\.[a-z.]+$/.test(host) ||
-          /^(www\\.)?google\\.[a-z.]+$/.test(host);
+          /^maps\.google\.[a-z.]+$/.test(host) ||
+          /^(www\.)?google\.[a-z.]+$/.test(host);
         const isMapsPath =
           host === "maps.app.goo.gl" ||
           (host === "goo.gl" && mapUrl.pathname.startsWith("/maps")) ||
