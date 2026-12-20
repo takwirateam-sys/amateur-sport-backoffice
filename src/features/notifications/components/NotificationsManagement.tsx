@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import {
   BellRing,
   ChevronRight,
@@ -146,8 +146,11 @@ export default function NotificationsManagement({
   const [templates, setTemplates] = useState(initialTemplates);
   const [selectedId, setSelectedId] = useState(initialTemplates[0]?.id ?? "");
   const [language, setLanguage] = useState<LanguageCode>("fr");
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
+  const initialFrench = initialTemplates[0]?.notification_translations.find(
+    (item) => item.language_code === "fr"
+  );
+  const [title, setTitle] = useState(initialFrench?.title ?? "");
+  const [body, setBody] = useState(initialFrench?.body ?? "");
   const [savingKey, setSavingKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
@@ -164,14 +167,25 @@ export default function NotificationsManagement({
     (template) => template.is_active && template.push_enabled
   ).length;
 
-  useEffect(() => {
-    const translation = selected?.notification_translations.find(
+  function selectTemplate(template: NotificationTemplate) {
+    const translation = template.notification_translations.find(
       (item) => item.language_code === language
     );
+    setSelectedId(template.id);
     setTitle(translation?.title ?? "");
     setBody(translation?.body ?? "");
     setFeedback(null);
-  }, [selectedId, language, selected]);
+  }
+
+  function selectLanguage(nextLanguage: LanguageCode) {
+    const translation = selected?.notification_translations.find(
+      (item) => item.language_code === nextLanguage
+    );
+    setLanguage(nextLanguage);
+    setTitle(translation?.title ?? "");
+    setBody(translation?.body ?? "");
+    setFeedback(null);
+  }
 
   async function patch(payload: Record<string, unknown>) {
     const response = await fetch("/api/notifications", {
@@ -335,7 +349,7 @@ export default function NotificationsManagement({
                 <button
                   key={template.id}
                   type="button"
-                  onClick={() => setSelectedId(template.id)}
+                  onClick={() => selectTemplate(template)}
                   className={`flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-[#F8FAF8] ${
                     isSelected ? "bg-[#F0F9F4]" : "bg-white"
                   }`}
@@ -447,7 +461,7 @@ export default function NotificationsManagement({
               <div className="inline-flex rounded-xl bg-[#F1F5F1] p-1">
                 <button
                   type="button"
-                  onClick={() => setLanguage("fr")}
+                  onClick={() => selectLanguage("fr")}
                   className={`rounded-lg px-4 py-2 text-xs font-bold transition ${
                     language === "fr" ? "bg-white text-[#123D32] shadow-sm" : "text-[#718078]"
                   }`}
@@ -456,7 +470,7 @@ export default function NotificationsManagement({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLanguage("ar-TN")}
+                  onClick={() => selectLanguage("ar-TN")}
                   className={`rounded-lg px-4 py-2 text-xs font-bold transition ${
                     language === "ar-TN" ? "bg-white text-[#123D32] shadow-sm" : "text-[#718078]"
                   }`}
