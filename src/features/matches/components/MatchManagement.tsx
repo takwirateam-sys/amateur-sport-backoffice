@@ -109,6 +109,7 @@ export default function MatchManagement() {
         status,
         organizer_id: organizerId,
         pitch_id: String(formData.get("pitch_id")),
+        google_maps_url: String(formData.get("google_maps_url") ?? "").trim() || null,
       };
 
       if (!input.title_fr) {
@@ -117,6 +118,30 @@ export default function MatchManagement() {
 
       if (!input.pitch_id) {
         throw new Error("Sélectionne un terrain.");
+      }
+
+      if (input.google_maps_url) {
+        let mapUrl: URL;
+        try {
+          mapUrl = new URL(input.google_maps_url);
+        } catch {
+          throw new Error("Le lien Google Maps est invalide.");
+        }
+        const host = mapUrl.hostname.toLowerCase();
+        const isGoogleMapsHost =
+          host === "maps.app.goo.gl" ||
+          host === "goo.gl" ||
+          host === "maps.google.com" ||
+          /^maps\\.google\\.[a-z.]+$/.test(host) ||
+          /^(www\\.)?google\\.[a-z.]+$/.test(host);
+        const isMapsPath =
+          host === "maps.app.goo.gl" ||
+          (host === "goo.gl" && mapUrl.pathname.startsWith("/maps")) ||
+          host.startsWith("maps.google.") ||
+          mapUrl.pathname.startsWith("/maps");
+        if (mapUrl.protocol !== "https:" || !isGoogleMapsHost || !isMapsPath) {
+          throw new Error("Utilise un lien de partage Google Maps valide (HTTPS).");
+        }
       }
 
       if (!input.capacity || input.capacity < 1) {
