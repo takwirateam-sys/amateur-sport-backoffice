@@ -13,6 +13,7 @@ import {
   Settings,
   ShieldCheck,
   MapPin,
+  BellRing,
   X,
 } from "lucide-react";
 
@@ -42,7 +43,11 @@ const navigation = [
     href: "/dashboard/players",
     icon: UserRound,
   },
-
+  {
+    label: "Notifications",
+    href: "/dashboard/notifications",
+    icon: BellRing,
+  },
 ];
 
 export function Sidebar({ ref, menuOpen = false, onNavigate }: {
