@@ -5,12 +5,19 @@ import {
   BellRing,
   ChevronRight,
   Languages,
+  Info,
+  X,
   LoaderCircle,
   Save,
   ShieldCheck,
   Smartphone,
   ToggleLeft,
 } from "lucide-react";
+import {
+  getNotificationVariables,
+  getUnsupportedNotificationVariables,
+  renderNotificationPreview,
+} from "@/features/notifications/lib/template-variables";
 
 type NotificationTranslation = {
   id: string;
@@ -153,6 +160,7 @@ export default function NotificationsManagement({
   const [body, setBody] = useState(initialFrench?.body ?? "");
   const [savingKey, setSavingKey] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; message: string } | null>(null);
+  const [variablesHelpOpen, setVariablesHelpOpen] = useState(false);
 
   const selected = useMemo(
     () => templates.find((template) => template.id === selectedId) ?? null,
@@ -288,6 +296,23 @@ export default function NotificationsManagement({
     audience: "Destinataire défini par l’événement",
     description: selected.description,
   };
+
+  const availableVariables = getNotificationVariables(selected.code);
+  const unsupportedVariables = getUnsupportedNotificationVariables(
+    selected.code,
+    title,
+    body
+  );
+
+  function insertVariable(key: string, target: "title" | "body") {
+    const token = "{{" + key + "}}";
+    if (target === "title") {
+      setTitle((current) => current + (current ? " " : "") + token);
+    } else {
+      setBody((current) => current + (current ? " " : "") + token);
+    }
+    setVariablesHelpOpen(false);
+  }
 
   return (
     <div className="space-y-7">
@@ -455,6 +480,14 @@ export default function NotificationsManagement({
                 <div className="flex items-center gap-2">
                   <Languages size={18} className="text-[#19A66A]" />
                   <h2 className="text-base font-extrabold text-[#123D32]">Contenu et traductions</h2>
+                  <button
+                    type="button"
+                    onClick={() => setVariablesHelpOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCEBE1] bg-[#F0F9F4] px-2.5 py-1.5 text-[11px] font-bold text-[#176B45] transition hover:bg-[#E5F4EA]"
+                  >
+                    <Info size={14} />
+                    Variables disponibles
+                  </button>
                 </div>
                 <p className="mt-1 text-xs text-[#829187]">Le contenu enregistré est utilisé pour les prochaines notifications.</p>
               </div>
@@ -498,8 +531,18 @@ export default function NotificationsManagement({
                 <p className="mt-1 text-right text-[10px] text-[#91A096]">{title.length}/120</p>
               </div>
 
-              <div className="rounded-xl border border-[#E8EEE9] bg-[#F8FAF8] px-4 py-3 text-xs leading-5 text-[#687970]">
-                Le moteur actuel ajoute le nom du match au titre lorsqu’il est disponible. Les variables de modèle telles que {"{{match_date}}"} ou {"{{match_time}}"} ne sont pas encore remplacées automatiquement : ne les utilisez pas dans le texte pour le moment.
+              <div className="flex flex-col gap-2 rounded-xl border border-[#DCEBE1] bg-[#F5FAF6] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-5 text-[#526259]">
+                  Personnalisez vos messages avec des variables dynamiques. Elles seront remplacées automatiquement lors de l’envoi, selon les données de l’événement et la langue du joueur.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setVariablesHelpOpen(true)}
+                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#176B45] hover:text-[#123D32]"
+                >
+                  <Info size={14} />
+                  Voir le guide
+                </button>
               </div>
 
               <div>
@@ -531,13 +574,19 @@ export default function NotificationsManagement({
                       <BellRing size={17} />
                     </span>
                     <div className="min-w-0 flex-1" dir={language === "ar-TN" ? "rtl" : "ltr"}>
-                      <p className="text-sm font-bold text-[#1A2E26]">{title || "Titre de la notification"}</p>
-                      <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-[#687970]">{body || "Le contenu de la notification apparaîtra ici."}</p>
+                      <p className="text-sm font-bold text-[#1A2E26]">{renderNotificationPreview(title || "Titre de la notification", selected.code)}</p>
+                      <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-[#687970]">{renderNotificationPreview(body || "Le contenu de la notification apparaîtra ici.", selected.code)}</p>
                       <p className="mt-2 text-[10px] text-[#A0AAA3]">TAKWIRA · À l’instant</p>
                     </div>
                   </div>
                 </div>
               </div>
+
+              {unsupportedVariables.length > 0 && (
+                <div role="alert" className="rounded-xl border border-[#F2D9A6] bg-[#FFFAEB] px-4 py-3 text-xs leading-5 text-[#8A5A13]">
+                  Variables inconnues ou non disponibles pour cet événement : {unsupportedVariables.join(", ")}. Retire-les ou choisis un modèle compatible avant d’enregistrer.
+                </div>
+              )}
 
               {feedback && (
                 <div
@@ -558,7 +607,7 @@ export default function NotificationsManagement({
                 </p>
                 <button
                   type="submit"
-                  disabled={savingKey !== null || !title.trim() || !body.trim()}
+                  disabled={savingKey !== null || !title.trim() || !body.trim() || unsupportedVariables.length > 0}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#123D32] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#194D3F] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {savingKey === "translation" ? (
@@ -577,6 +626,106 @@ export default function NotificationsManagement({
       <p className="text-center text-[11px] text-[#91A096]">
         Les changements de configuration s’appliquent aux prochains événements. Les opérations métier restent indépendantes des notifications.
       </p>
+
+      {variablesHelpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#10251D]/55 p-4 backdrop-blur-[2px]"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setVariablesHelpOpen(false);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="notification-variables-title"
+            className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#E2E8E0] bg-white shadow-2xl"
+          >
+            <header className="flex items-start justify-between gap-4 border-b border-[#EDF1ED] px-5 py-4 sm:px-6">
+              <div>
+                <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#19A66A]">
+                  <Info size={14} />
+                  Guide de rédaction
+                </div>
+                <h2 id="notification-variables-title" className="text-lg font-extrabold text-[#123D32]">
+                  Variables dynamiques
+                </h2>
+                <p className="mt-1 text-xs leading-5 text-[#718078]">
+                  Disponibles pour « {copy.label} ». Clique sur un bouton pour insérer la variable dans ton titre ou ton message.
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Fermer le guide des variables"
+                onClick={() => setVariablesHelpOpen(false)}
+                className="rounded-lg p-2 text-[#718078] transition hover:bg-[#F1F5F1] hover:text-[#123D32]"
+              >
+                <X size={18} />
+              </button>
+            </header>
+
+            <div className="overflow-y-auto px-5 py-4 sm:px-6">
+              <div className="mb-4 rounded-xl border border-[#DCEBE1] bg-[#F5FAF6] px-4 py-3">
+                <p className="text-xs font-bold text-[#176B45]">Comment ça marche ?</p>
+                <p className="mt-1 text-xs leading-5 text-[#526259]">
+                  Écris une variable entre doubles accolades, par exemple <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[#123D32]">{"{{match_name}}"}</code>. À l’envoi, TAKWIRA remplace automatiquement ce code par la vraie valeur. Les dates et heures sont affichées selon l’heure de Tunisie.
+                </p>
+              </div>
+
+              <div className="space-y-5">
+                {[...new Set(availableVariables.map((variable) => variable.group))].map((group) => (
+                  <section key={group}>
+                    <h3 className="mb-2 text-xs font-extrabold uppercase tracking-wide text-[#718078]">{group}</h3>
+                    <div className="grid gap-2 md:grid-cols-2">
+                      {availableVariables.filter((variable) => variable.group === group).map((variable) => (
+                        <article key={variable.key} className="rounded-xl border border-[#E7ECE7] bg-white p-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <code className="rounded-md bg-[#F1F5F1] px-2 py-1 font-mono text-[11px] font-bold text-[#176B45]">
+                              {"{{" + variable.key + "}}"}
+                            </code>
+                            <span className="text-[10px] font-semibold text-[#91A096]">Ex. {variable.example}</span>
+                          </div>
+                          <p className="mt-2 text-xs font-bold text-[#1A2E26]">{variable.label}</p>
+                          <p className="mt-1 text-[11px] leading-5 text-[#718078]">{variable.description}</p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() => insertVariable(variable.key, "title")}
+                              className="rounded-lg border border-[#DCEBE1] px-2.5 py-1.5 text-[10px] font-bold text-[#176B45] transition hover:bg-[#F0F9F4]"
+                            >
+                              + Titre
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => insertVariable(variable.key, "body")}
+                              className="rounded-lg bg-[#123D32] px-2.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-[#194D3F]"
+                            >
+                              + Message
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+
+              <p className="mt-5 rounded-xl bg-[#F8FAF8] px-4 py-3 text-[11px] leading-5 text-[#718078]">
+                Une variable absente des données de l’événement reste vide. Les variables non reconnues ou non autorisées pour ce type de notification bloquent l’enregistrement afin d’éviter un texte technique visible par le joueur.
+              </p>
+            </div>
+
+            <footer className="flex justify-end border-t border-[#EDF1ED] px-5 py-3 sm:px-6">
+              <button
+                type="button"
+                onClick={() => setVariablesHelpOpen(false)}
+                className="rounded-xl bg-[#123D32] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#194D3F]"
+              >
+                J’ai compris
+              </button>
+            </footer>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
