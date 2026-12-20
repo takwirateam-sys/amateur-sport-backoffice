@@ -73,7 +73,9 @@ export function getUnsupportedNotificationVariables(code: string, ...texts: stri
   const malformed = new Set<string>();
 
   for (const text of texts) {
-    for (const match of text.matchAll(/{{\s*([^{}]+?)\s*}}/g)) {
+    const pattern = /{{\s*([^{}]+?)\s*}}/g;
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text)) !== null) {
       const key = match[1].trim();
       if (!/^[a-z][a-z0-9_]*$/.test(key) || !allowed.has(key)) {
         malformed.add(match[0]);
@@ -88,7 +90,7 @@ export function getUnsupportedNotificationVariables(code: string, ...texts: stri
 
 export function renderNotificationPreview(text: string, code: string) {
   return getNotificationVariables(code).reduce(
-    (result, variable) => result.replaceAll(`{{${variable.key}}}`, variable.example),
+    (result, variable) => result.split(`{{${variable.key}}}`).join(variable.example),
     text
   );
 }
