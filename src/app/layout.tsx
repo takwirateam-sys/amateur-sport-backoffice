@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "TAKWIRA Administration",
   description: "Backoffice de gestion TAKWIRA",
+  icons: {
+    icon: "/takwira-favicon.png",
+  },
 };
 
 export default function RootLayout({
