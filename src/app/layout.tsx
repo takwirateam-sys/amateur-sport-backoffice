@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "TAKWIRA Administration",
   description: "Backoffice de gestion TAKWIRA",
   icons: {
-    icon: "/takwira-favicon.png",
+    icon: "/takwira-favicon.png?v=2",
   },
 };
 
